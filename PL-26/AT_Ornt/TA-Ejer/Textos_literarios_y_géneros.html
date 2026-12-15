@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sonnet">
+  <title>Textos Literarios, Géneros y Análisis de Fondo y Forma — Guía de Estudio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Crimson+Pro:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sonnet) */
+      --background: #f5efe0;
+      --surface-container-low: #f8f3e7;
+      --surface-container: #ece3cf;
+      --surface-container-high: #e4d8bf;
+
+      /* Ink */
+      --on-surface: #1f1a17;
+      --on-surface-variant: #4a3f38;
+
+      /* Rules */
+      --outline: #a8843f;
+      --outline-variant: #d8c7a3;
+
+      /* Accents */
+      --primary: #6b1424;
+      --primary-hover: #510e1a;
+      --on-primary: #f5efe0;
+      --primary-container: #efe0dc;
+      --on-primary-container: #4a0d18;
+      --secondary: #2f4a3a;
+      --on-secondary: #f5efe0;
+      --secondary-container: #e3ebe5;
+      --tertiary: #a8843f;
+      --error: #9b2c1f;
+      --error-container: #f3e0dd;
+      --on-error: #f5efe0;
+
+      /* Data series */
+      --data-1: #6b1424;
+      --data-2: #2f4a3a;
+      --data-3: #a8843f;
+      --data-4: #3d5a73;
+      --data-context: #b9ad9c;
+
+      /* Semantic */
+      --positive: #2f4a3a;
+      --positive-container: #e3ebe5;
+      --warning: #7a5210;
+      --warning-container: #f4ebd4;
+      --focus: #6b1424;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', serif;
+      --font-body: 'Crimson Pro', serif;
+      --font-label: 'Cormorant Garamond', serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --gilt-rule: 1px solid var(--outline);
+      --gilt-rule-soft: 1px solid var(--outline-variant);
+      --gilt-frame-inset: 5px;
+      --paper-vignette: inset 0 0 90px rgb(120 90 40 / 0.16);
+
+      /* Type scale (Narrative, stepped up for Cormorant & Crimson Pro) */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.3rem, 1.12rem + 0.6vw, 1.625rem);
+      --body-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.84rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      box-shadow: var(--paper-vignette);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1040px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: block;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.005em;
+      margin-top: var(--space-sm);
+    }
+
+    .display-title em,
+    .section-heading em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .subtitle-lede {
+      font-family: var(--font-body);
+      font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: var(--space-md) auto 0;
+      line-height: 1.55;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      border-bottom: var(--gilt-rule-soft);
+      padding-bottom: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin-top: var(--space-xl);
+      margin-bottom: var(--space-sm);
+    }
+
+    .measure {
+      max-width: 65ch;
+      margin-inline: auto;
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+
+    .measure > p {
+      margin-inline: auto;
+    }
+
+    /* Sonnet Defining Treatments */
+    .gilt-frame {
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: var(--space-2xl) var(--space-xl);
+      text-align: center;
+      background-color: var(--surface-container-low);
+    }
+
+    .drop-cap::first-letter {
+      float: left;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 3.6em;
+      line-height: 0.84;
+      padding: 0.06em 0.09em 0 0;
+      color: var(--primary);
+    }
+
+    .ruled {
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-md);
+    }
+
+    .verse {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.22em;
+      line-height: 1.5;
+      color: var(--secondary);
+      border-left: var(--gilt-rule);
+      padding-left: var(--space-md);
+      max-width: 44ch;
+      margin: var(--space-lg) auto;
+    }
+
+    .verse-source {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    /* Navigation contents bar (centered labels separated by middots) */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--gilt-rule-soft);
+    }
+
+    .toc-nav a {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--outline);
+      text-underline-offset: 4px;
+      padding: var(--space-xs) var(--space-xs);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-nav a:hover {
+      color: var(--primary-hover);
+    }
+
+    .middot {
+      color: var(--on-surface-variant);
+      user-select: none;
+    }
+
+    /* Key figure / study progress strip */
+    .progress-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: center;
+      text-align: center;
+    }
+
+    .key-figure {
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .key-figure-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: block;
+    }
+
+    .key-figure-value {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    .key-figure-caption {
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Lists & definitions */
+    .editorial-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) auto var(--space-lg);
+      max-width: 65ch;
+      border-top: var(--gilt-rule-soft);
+    }
+
+    .editorial-list li {
+      padding: var(--space-md) 0;
+      border-bottom: var(--gilt-rule-soft);
+    }
+
+    .editorial-list strong {
+      font-family: var(--font-headline);
+      font-size: 1.18em;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Two-column / Adaptive grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-block: var(--space-lg);
+    }
+
+    .ruled-card {
+      border-top: var(--gilt-rule);
+      border-bottom: var(--gilt-rule-soft);
+      padding: var(--space-md) var(--space-sm) var(--space-lg);
+    }
+
+    .ruled-card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded-full);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.7rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    .tag-pill-oxblood {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Tables (no vertical lines, gilt hairlines, label headers) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-block: var(--space-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--primary);
+      border-bottom: var(--gilt-rule);
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: bottom;
+    }
+
+    td {
+      border-bottom: var(--gilt-rule-soft);
+      padding: var(--space-md);
+      vertical-align: top;
+    }
+
+    /* Collapsible secondary notes (details/summary) */
+    details.note-drawer {
+      border-block: var(--gilt-rule-soft);
+      padding: var(--space-sm) 0;
+      margin: var(--space-md) auto;
+      max-width: 65ch;
+    }
+
+    details.note-drawer summary {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      cursor: pointer;
+      padding: var(--space-sm) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.note-drawer[open] summary {
+      border-bottom: var(--gilt-rule-soft);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Inline SVG schematic containers */
+    .schematic-box {
+      margin: var(--space-xl) auto;
+      padding: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-block: var(--gilt-rule);
+    }
+
+    .schematic-caption {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      text-align: center;
+      margin-top: var(--space-sm);
+    }
+
+    /* Interactive Action Curve Explorer */
+    .arc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .arc-detail-panel {
+      background-color: var(--surface-container);
+      border-left: 2px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    /* Buttons (Sonnet: square corners, oxblood fill or outline, label font) */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: var(--rounded);
+      padding: 0.65rem 1.25rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid var(--primary);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover:not(:disabled),
+    .btn-secondary[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Interactive Workshops */
+    .workshop-panel {
+      container-type: inline-size;
+      background-color: var(--surface-container-low);
+      border-block: var(--gilt-rule);
+      padding: var(--space-xl) var(--space-lg);
+      margin-block: var(--space-xl);
+    }
+
+    .workshop-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      border-bottom: var(--gilt-rule-soft);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .workshop-title {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      color: var(--on-surface);
+    }
+
+    .workshop-status {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .workshop-item {
+      border-bottom: var(--gilt-rule-soft);
+      padding-block: var(--space-lg);
+    }
+
+    .workshop-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .item-prompt {
+      font-size: 1.15rem;
+      margin-bottom: var(--space-md);
+      max-width: none;
+    }
+
+    .option-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      text-align: left;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .choice-btn.is-selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .choice-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .choice-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 1rem;
+      line-height: 1.5;
+      border-left: 3px solid var(--outline-variant);
+      background-color: var(--background);
+    }
+
+    .feedback-box.is-correct {
+      border-left-color: var(--positive);
+      background-color: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    .feedback-box.is-wrong {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    .feedback-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .feedback-box.is-correct .feedback-label { color: var(--positive); }
+    .feedback-box.is-wrong .feedback-label { color: var(--error); }
+
+    /* Lab work selector & two-column layout via @container */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    @container (min-width: 680px) {
+      .lab-layout {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+        align-items: start;
+      }
+    }
+
+    .lab-dossier {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      border-top: 2px solid var(--primary);
+    }
+
+    .workshop-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--gilt-rule-soft);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-section.will-animate {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Academic bibliography */
+    .bibliography {
+      border-top: var(--gilt-rule);
+      padding-top: var(--space-xl);
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+    }
+
+    .bibliography li {
+      margin-bottom: var(--space-sm);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .gilt-frame {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .workshop-panel {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .toc-nav {
+        gap: var(--space-xs) var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="page-grid">
+
+      <!-- PORTADA / ENCABEZADO -->
+      <header class="gilt-frame">
+        <span class="kicker">Módulo 4 · Textos y visiones del mundo · Guía de estudio interactiva</span>
+        <h1 class="display-title">Textos literarios, géneros y análisis de <em>fondo y forma</em></h1>
+        <p class="subtitle-lede">
+          Compendio teórico y laboratorio práctico fundamentado en el marco curricular de Prepa en Línea-SEP y los tratados de Tomás Navarro Tomás, Helena Beristáin y María Esther González.
+        </p>
+        <nav class="toc-nav" aria-label="Índice de capítulos">
+          <a href="#cap-1">I. Literatura y lenguaje</a>
+          <span class="middot" aria-hidden="true">·</span>
+          <a href="#cap-2">II. Denotación y connotación</a>
+          <span class="middot" aria-hidden="true">·</span>
+          <a href="#cap-3">III. Géneros literarios</a>
+          <span class="middot" aria-hidden="true">·</span>
+          <a href="#cap-4">IV. Fondo y forma</a>
+          <span class="middot" aria-hidden="true">·</span>
+          <a href="#cap-5">V. Evaluación integral</a>
+        </nav>
+      </header>
+
+      <!-- TABLERO DE PROGRESO PERSISTENTE -->
+      <section class="ruled" aria-label="Progreso de estudio">
+        <div class="progress-strip">
+          <div class="key-figure">
+            <span class="key-figure-label">Talleres completados</span>
+            <span class="key-figure-value" id="stat-workshops">0 / 5</span>
+            <span class="key-figure-caption">Ejercicios interactivos resueltos</span>
+          </div>
+          <div class="key-figure">
+            <span class="key-figure-label">Aciertos acumulados</span>
+            <span class="key-figure-value" id="stat-score">0 / 45</span>
+            <span class="key-figure-caption">Reactivos totales verificados</span>
+          </div>
+          <div class="key-figure">
+            <span class="key-figure-label">Estado del cuaderno</span>
+            <span class="key-figure-value" id="stat-pct">0%</span>
+            <span class="key-figure-caption" id="stat-note">Inicia cualquier taller para guardar tu avance</span>
+          </div>
+          <div class="key-figure">
+            <button type="button" class="btn btn-ghost" id="btn-reset-all" onclick="handleResetAll(this)">Reiniciar progreso</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPÍTULO I -->
+      <section id="cap-1" class="reveal-section">
+        <div class="section-header">
+          <span class="kicker">Capítulo I</span>
+          <h2 class="section-heading">La palabra como arte: definición de literatura y funciones del lenguaje</h2>
+        </div>
+
+        <div class="measure">
+          <p class="drop-cap">
+            La palabra <strong>literatura</strong> proviene del vocablo latino <em>litera</em> o <em>litterae</em>, cuyo significado literal es «letras». Más allá de su raíz etimológica, designa el uso de la palabra escrita como medio de expresión, el arte que emplea el lenguaje de forma estética para atraer y conmover a las personas, así como el acervo de producciones literarias propias de una nación, una época o un género determinado.
+          </p>
+          <p>
+            Todo escritor recrea su realidad dentro de la obra literaria; por ello, el texto refleja el momento histórico en el que fue concebido y permite descifrar las condiciones sociales, culturales e ideológicas del contexto en que surge. Los <strong>textos literarios</strong> expresan su contenido de una manera específica: recurren al lenguaje metafórico y connotativo para atraer a su receptor, sensibilizar sus emociones, divertirlo, entretenerlo y estimular su imaginación.
+          </p>
+        </div>
+
+        <h3 class="subhead measure">Las funciones del lenguaje en el análisis literario</h3>
+        <p class="measure">
+          De acuerdo con el compendio de <em>Lenguaje literario</em> de Prepa en Línea-SEP, la lengua escrita transmite mensajes con distintas intenciones comunicativas. Distinguir estas tres funciones fundamentales permite reconocer cuándo un enunciado informa objetivamente y cuándo expresa subjetividad o busca persuadir.
+        </p>
+
+        <div class="card-grid">
+          <article class="ruled-card">
+            <span class="tag-pill">Función 01</span>
+            <h4 class="ruled-card-title">Referencial</h4>
+            <p>Informa y explica contenidos objetivos, verificables y centrados en el referente o contexto externo.</p>
+            <div class="verse">
+              «Sucedió en Saltillo, capital de Coahuila.»
+              <span class="verse-source">Ejemplo textual · Lenguaje literario (Prepa en Línea-SEP)</span>
+            </div>
+          </article>
+
+          <article class="ruled-card">
+            <span class="tag-pill tag-pill-oxblood">Función 02</span>
+            <h4 class="ruled-card-title">Emotiva</h4>
+            <p>Expresa directamente los sentimientos, vivencias íntimas o estados de ánimo del hablante o emisor.</p>
+            <div class="verse">
+              «¡Qué feliz estoy!»
+              <span class="verse-source">Ejemplo textual · Lenguaje literario (Prepa en Línea-SEP)</span>
+            </div>
+          </article>
+
+          <article class="ruled-card">
+            <span class="tag-pill">Función 03</span>
+            <h4 class="ruled-card-title">Apelativa</h4>
+            <p>Busca convencer, persuadir o influir en el comportamiento o respuesta del receptor.</p>
+            <div class="verse">
+              «Pórtate bien.»
+              <span class="verse-source">Ejemplo textual · Lenguaje literario (Prepa en Línea-SEP)</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CAPÍTULO II -->
+      <section id="cap-2" class="reveal-section">
+        <div class="section-header">
+          <span class="kicker">Capítulo II</span>
+          <h2 class="section-heading">Lenguaje denotativo y lenguaje connotativo</h2>
+        </div>
+
+        <div class="measure">
+          <p class="drop-cap">
+            En la comunicación cotidiana y artística, las palabras operan bajo dos regímenes de significación: el <strong>lenguaje denotativo</strong> y el <strong>lenguaje connotativo</strong>. La denotación emplea el significado objetivo y literal establecido en los diccionarios, compartido por los hablantes de un mismo idioma; por ello predomina en la ciencia, el periodismo, la educación y el ámbito laboral. Cuando una palabra posee varios sentidos literales, el contexto determina cuál se activa.
+          </p>
+          <p>
+            Por el contrario, la connotación añade un valor expresivo, subjetivo y figurado al significado literal mediante recursos como la metáfora o el doble sentido. Este plano varía según las comunidades lingüísticas y regiones geográficas, y predomina en la literatura, los juegos de palabras, los refranes, los dichos populares y los dialectos. Ambos planos rara vez aparecen aislados: suelen coexistir en un mismo discurso, aunque uno predomina sobre el otro.
+          </p>
+        </div>
+
+        <h3 class="subhead measure">Cuadro comparativo de ejes y ejemplos contrastados</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Criterio</th>
+                <th>Lenguaje denotativo</th>
+                <th>Lenguaje connotativo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Significado</strong></td>
+                <td>Objetivo y literal, recogido en los diccionarios.</td>
+                <td>Sugiere ideas, afectos o asociaciones según el contexto.</td>
+              </tr>
+              <tr>
+                <td><strong>Interpretación</strong></td>
+                <td>Unívoca y literal; evita ambigüedades.</td>
+                <td>Figurativa; integra sentidos secundarios y expresivos.</td>
+              </tr>
+              <tr>
+                <td><strong>Usos principales</strong></td>
+                <td>Transmitir información exacta, describir, narrar hechos y conceptualizar.</td>
+                <td>Entretener, crear obras literarias y expresar la subjetividad.</td>
+              </tr>
+              <tr>
+                <td><strong>Ámbitos de uso</strong></td>
+                <td>Ciencia, periodismo, educación y trabajo formal.</td>
+                <td>Literatura, juegos de palabras y expresiones tradicionales.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="note-drawer">
+          <summary>Repertorio completo de pares contrastados de las fuentes (10 pares)</summary>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Uso denotativo (literal)</th>
+                  <th>Uso connotativo (figurado)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>El rey tenía <strong>rizos rubios</strong>.</td>
+                  <td>El rey tenía <strong>rizos de oro</strong>.</td>
+                </tr>
+                <tr>
+                  <td>Pedro prendió la <strong>luz</strong>.</td>
+                  <td>Eres una <strong>luz</strong> en mi camino.</td>
+                </tr>
+                <tr>
+                  <td><strong>Corazón</strong> = órgano muscular.</td>
+                  <td><strong>Corazón</strong> = amor o afecto.</td>
+                </tr>
+                <tr>
+                  <td>La <strong>mariposa</strong> es un tipo de insecto.</td>
+                  <td>Siente <strong>mariposas</strong> en la panza.</td>
+                </tr>
+                <tr>
+                  <td>Los <strong>pájaros</strong> son animales voladores, emplumados y bípedos.</td>
+                  <td>Más vale <strong>pájaro</strong> en mano que cien volando.</td>
+                </tr>
+                <tr>
+                  <td>En esta ciudad hay muy pocos <strong>perros</strong> callejeros.</td>
+                  <td>En esta ciudad llevamos una vida de <strong>perros</strong>.</td>
+                </tr>
+                <tr>
+                  <td>Pablo usó un <strong>balde de agua fría</strong> para lavar el automóvil.</td>
+                  <td>La noticia le cayó como un <strong>balde de agua fría</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tengo hambre</strong> porque todavía no almorcé.</td>
+                  <td><strong>Tengo hambre</strong> de experiencias y conocimientos.</td>
+                </tr>
+                <tr>
+                  <td>El cielo de hoy está repleto de <strong>nubes</strong>.</td>
+                  <td>Cristina tiene siempre la cabeza en las <strong>nubes</strong>.</td>
+                </tr>
+                <tr>
+                  <td>Algunos <strong>gatos</strong> son más activos de noche. / Figura es un <strong>cuadrado</strong>.</td>
+                  <td>De noche, todos los <strong>gatos</strong> son pardos. / Mi tío es una persona <strong>cuadrada</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <!-- TALLER 1 -->
+        <div class="workshop-panel" id="taller-1">
+          <div class="workshop-header">
+            <div>
+              <span class="kicker">Taller interactivo 01</span>
+              <h3 class="workshop-title">Clasificador de lenguaje denotativo y connotativo</h3>
+            </div>
+            <span class="workshop-status" id="status-t1">0 / 8 clasificados</span>
+          </div>
+          <p class="measure">
+            Determina si cada enunciado tomado de las fuentes emplea predominantemente el sentido literal de diccionario (<strong>denotativo</strong>) o un significado figurado y expresivo (<strong>connotativo</strong>).
+          </p>
+          <div id="t1-container"></div>
+          <div class="workshop-footer">
+            <span class="workshop-status" id="t1-score-line">Aciertos: 0 de 8</span>
+            <button type="button" class="btn btn-secondary" onclick="resetWorkshop1()">Reiniciar taller 01</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPÍTULO III -->
+      <section id="cap-3" class="reveal-section">
+        <div class="section-header">
+          <span class="kicker">Capítulo III</span>
+          <h2 class="section-heading">Los tres géneros literarios: narrativa, lírica y dramática</h2>
+        </div>
+
+        <div class="measure">
+          <p class="drop-cap">
+            De acuerdo con la forma en que están escritos y su propósito estético, los textos literarios se clasifican en tres grandes géneros: <strong>narrativo</strong>, <strong>lírico</strong> y <strong>dramático</strong>. Cada uno organiza de manera particular la voz que enuncia, el tiempo, el espacio y la relación con el lector o espectador.
+          </p>
+        </div>
+
+        <!-- Esquema SVG de los 3 géneros -->
+        <div class="schematic-box">
+          <svg viewBox="0 0 860 220" width="100%" height="auto" role="img" aria-labelledby="svg-generos-title" style="display:block; max-height:240px;">
+            <title id="svg-generos-title">Esquema de los tres géneros literarios</title>
+            <line x1="430" y1="36" x2="145" y2="92" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="430" y1="36" x2="430" y2="92" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="430" y1="36" x2="715" y2="92" stroke="var(--outline)" stroke-width="1.5" />
+
+            <rect x="290" y="6" width="280" height="36" fill="var(--primary)" />
+            <text x="430" y="29" text-anchor="middle" fill="var(--on-primary)" font-family="Cormorant Garamond, serif" font-size="15" font-weight="600" letter-spacing="2">TEXTOS LITERARIOS</text>
+
+            <rect x="25" y="92" width="240" height="114" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+            <text x="145" y="118" text-anchor="middle" fill="var(--primary)" font-family="Cormorant Garamond, serif" font-size="20" font-style="italic" font-weight="600">Narrativa</text>
+            <text x="145" y="142" text-anchor="middle" fill="var(--on-surface)" font-family="Crimson Pro, serif" font-size="14">Relato de sucesos en prosa</text>
+            <text x="145" y="162" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Crimson Pro, serif" font-size="13">Narrador · Acción · Marco · Personajes</text>
+            <text x="145" y="188" text-anchor="middle" fill="var(--secondary)" font-family="Cormorant Garamond, serif" font-size="12" font-weight="600" letter-spacing="1">CUENTO · NOVELA · MITO · FÁBULA</text>
+
+            <rect x="310" y="92" width="240" height="114" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+            <text x="430" y="118" text-anchor="middle" fill="var(--primary)" font-family="Cormorant Garamond, serif" font-size="20" font-style="italic" font-weight="600">Lírica (Poesía)</text>
+            <text x="430" y="142" text-anchor="middle" fill="var(--on-surface)" font-family="Crimson Pro, serif" font-size="14">Intimidad, emoción e imagen</text>
+            <text x="430" y="162" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Crimson Pro, serif" font-size="13">Verso · Métrica · Rima · Figuras</text>
+            <text x="430" y="188" text-anchor="middle" fill="var(--secondary)" font-family="Cormorant Garamond, serif" font-size="12" font-weight="600" letter-spacing="1">ODA · ELEGÍA · ÉGLOGA · MADRIGAL</text>
+
+            <rect x="595" y="92" width="240" height="114" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+            <text x="715" y="118" text-anchor="middle" fill="var(--primary)" font-family="Cormorant Garamond, serif" font-size="20" font-style="italic" font-weight="600">Dramática (Teatro)</text>
+            <text x="715" y="142" text-anchor="middle" fill="var(--on-surface)" font-family="Crimson Pro, serif" font-size="14">Diálogo representado en escena</text>
+            <text x="715" y="162" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Crimson Pro, serif" font-size="13">Trama · Acotaciones · Actos · Escenas</text>
+            <text x="715" y="188" text-anchor="middle" fill="var(--secondary)" font-family="Cormorant Garamond, serif" font-size="12" font-weight="600" letter-spacing="1">TRAGEDIA · COMEDIA · TRAGICOMEDIA</text>
+          </svg>
+          <p class="schematic-caption">Figura 1 · Clasificación de los géneros literarios según Prepa en Línea-SEP</p>
+        </div>
+
+        <!-- 3.1 NARRATIVA -->
+        <h3 class="subhead measure">3.1 Género narrativo</h3>
+        <div class="measure">
+          <p>
+            La <strong>narrativa</strong> expresa un relato (habitualmente de ficción) en el que se cuentan sucesos y se establecen relaciones espacio-temporales entre personajes u objetos desde uno o varios puntos de vista narrativos. Sus subgéneros más comunes son el <strong>cuento</strong> y la <strong>novela</strong> —textos adaptables al guion cinematográfico—, junto con variantes tradicionales como el <strong>mito</strong> (como <em>El mito de la caja de Pandora</em>), la <strong>leyenda</strong>, la <strong>parábola</strong> y la <strong>fábula</strong>. A partir de la década de 1960 se incorporó también la <strong>novela de no ficción</strong>, nacida de la interacción profunda entre periodismo y literatura.
+          </p>
+          <p>
+            Cuando un escritor alcanza capacidad discursiva, estilo propio y fluidez que atrapa al lector, se habla de una buena <strong>prosa</strong>. En el texto <em>Nos han dado la tierra</em> de <strong>Juan Rulfo</strong>, por ejemplo, es posible identificar con claridad todos los elementos básicos de la narración:
+          </p>
+        </div>
+
+        <ul class="editorial-list">
+          <li><strong>Narrador:</strong> es quien cuenta los acontecimientos, acciones e interacciones. Puede operar de modo <em>abierto</em> (en primera persona, describiendo acciones, espacios y tiempo), en forma <em>dialéctica</em> (estableciendo un diálogo en segunda persona) o de modo <em>imperceptible</em> (omnisciente, mediante el uso cuidadoso de la voz pasiva).</li>
+          <li><strong>Marco o escenario:</strong> abarca el tiempo, el espacio y el ambiente en que transcurren los hechos narrados.</li>
+          <li><strong>Personajes:</strong> llevan a cabo las acciones del relato. Según su participación se clasifican en <em>principales</em> (presentes de continuo y rectores de la acción; puede haber más de uno), <em>secundarios</em> (cuya acción hace sobresalir a los principales) y <em>ambientales</em> (integrados al entorno con rasgos propios de este).</li>
+        </ul>
+
+        <!-- Explorador interactivo de la curva narrativa -->
+        <div class="schematic-box">
+          <span class="kicker" style="text-align:center; margin-bottom: var(--space-sm);">Esquema interactivo de la acción narrativa</span>
+          <div class="arc-controls" role="group" aria-label="Momentos de la acción narrativa">
+            <button type="button" class="btn btn-secondary" aria-pressed="true" data-arc="0" onclick="selectArcStage(0)">1. Planteamiento</button>
+            <button type="button" class="btn btn-secondary" aria-pressed="false" data-arc="1" onclick="selectArcStage(1)">2. Desarrollo / Nudo</button>
+            <button type="button" class="btn btn-secondary" aria-pressed="false" data-arc="2" onclick="selectArcStage(2)">3. Clímax</button>
+            <button type="button" class="btn btn-secondary" aria-pressed="false" data-arc="3" onclick="selectArcStage(3)">4. Desenlace</button>
+          </div>
+
+          <svg viewBox="0 0 800 180" width="100%" height="auto" role="img" aria-label="Curva dramática de la acción narrativa" style="display:block; max-height:190px;">
+            <line x1="50" y1="145" x2="750" y2="145" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+            <path d="M 70 135 C 180 135, 250 110, 340 82 C 430 54, 490 26, 540 26 C 595 26, 650 85, 730 120" fill="none" stroke="var(--data-context)" stroke-width="2" />
+            <circle id="arc-dot-0" cx="105" cy="133" r="8" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+            <circle id="arc-dot-1" cx="340" cy="82" r="6" fill="var(--data-context)" stroke="var(--background)" stroke-width="2" />
+            <circle id="arc-dot-2" cx="540" cy="26" r="6" fill="var(--data-context)" stroke="var(--background)" stroke-width="2" />
+            <circle id="arc-dot-3" cx="715" cy="114" r="6" fill="var(--data-context)" stroke="var(--background)" stroke-width="2" />
+            <text x="105" y="164" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">PLANTEAMIENTO</text>
+            <text x="340" y="164" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">DESARROLLO</text>
+            <text x="540" y="164" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">CLÍMAX</text>
+            <text x="715" y="164" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">DESENLACE</text>
+          </svg>
+
+          <div class="arc-detail-panel" id="arc-detail">
+            <strong id="arc-detail-title">1. Planteamiento (Exposición)</strong>
+            <p id="arc-detail-text" style="margin-top: var(--space-xs); margin-bottom: 0;">Presenta el habla de los personajes que marcan el pulso de la historia, el estilo del autor, el tiempo en que transcurren los hechos y los escenarios iniciales donde surgen diálogos y acontecimientos.</p>
+          </div>
+        </div>
+
+        <!-- 3.2 LÍRICA -->
+        <h3 class="subhead measure">3.2 Género lírico y poesía</h3>
+        <div class="measure">
+          <p>
+            El término <strong>lírica</strong> surge en la Antigua Grecia, donde el canto poético se acompañaba con la <strong>lira</strong>. Es sinónimo de <strong>poesía</strong> (proveniente del texto llamado <em>poema</em>), género en el que el autor expresa su intimidad para hacer sentir al lector sus vivencias personales.
+          </p>
+          <p>
+            En el análisis poético se distinguen el <strong>sujeto lírico</strong> —la voz que habla dentro del poema, que puede asumir la identidad de una enamorada, un héroe, un objeto o una remembranza— y el <strong>objeto lírico</strong>, que es aquello de lo que se habla. La unidad mínima del poema es la <strong>palabra</strong>; aunque existen versos de un solo vocablo, suele acompañarse de modificadores llamados <strong>adjetivos</strong>, cuya combinación resignifica el término básico y engendra figuras como la metáfora.
+          </p>
+          <p>
+            Históricamente, los poemas rimados y medidos provienen de la <strong>Edad Media</strong>, cuando los cantares de gesta que originaron el <em>mester de juglaría</em> y el <em>mester de clerecía</em> se estructuraban como cánticos con rima y sílabas simétricas. <strong>Tomás Navarro Tomás</strong> realizó un estudio exhaustivo sobre estas estructuras métricas en su clásico tratado <em>Arte del verso</em>. Siglos después, las <strong>vanguardias literarias</strong> cuestionaron severamente la rima considerándola una «camisa de fuerza» innecesaria y reivindicaron en sus manifiestos las posibilidades expresivas del <strong>verso libre</strong>.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="ruled-card">
+            <span class="tag-pill">Características externas</span>
+            <h4 class="ruled-card-title">Verso, estrofa, métrica y rima</h4>
+            <p>Disposición formal de las líneas del poema, agrupación en estrofas, medida silábica, ritmo acústico y coincidencia de sonidos finales (o su rechazo en el verso libre).</p>
+          </article>
+          <article class="ruled-card">
+            <span class="tag-pill tag-pill-oxblood">Características internas</span>
+            <h4 class="ruled-card-title">Emociones, imagen poética y sentido</h4>
+            <p>Sentimientos desarrollados en torno a un tema, capacidad de decir mucho con pocas palabras mediante tropos, y la unidad entre forma externa e interioridad para sensibilizar al lector.</p>
+          </article>
+        </div>
+
+        <div class="measure">
+          <p>
+            De acuerdo con las fuentes, en los poemas de índole anecdótica o épica —surgidos de luchas populares para exaltar la valentía de los héroes y las virtudes de pueblos y regiones— es posible extraer un argumento y analizar su contexto histórico-geográfico; en cambio, en la poesía puramente lírica (centrada en la lengua ornamentada por sí misma) el argumento no se deduce fácilmente. Según el tipo y número de versos, los poemas reciben categorías como <strong>égloga</strong>, <strong>epigrama</strong>, <strong>oda</strong>, <strong>himno</strong>, <strong>elegía</strong> o <strong>madrigal</strong>. Como ejemplos emblemáticos, el programa de estudios destaca <em>Sinfonía en gris mayor</em> de <strong>Rubén Darío</strong> y el soneto de <strong>Sor Juana Inés de la Cruz</strong> (<em>«Prosigue el mismo asunto y determina que prevalezca la razón contra el gusto»</em>).
+          </p>
+        </div>
+
+        <h4 class="subhead measure">Figuras retóricas fundamentales (Helena Beristáin, <em>Diccionario de retórica y poética</em>)</h4>
+        <p class="measure">
+          El arte de la retórica domina las técnicas expresivas que hacen más persuasivo o conmovedor un poema, un texto dramático o un relato. Además de la <em>metonimia</em> y la <em>paradoja</em>, las fuentes detallan cuatro figuras esenciales descritas por <strong>Helena Beristáin</strong>:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Figura retórica</th>
+                <th>Definición académica (Beristáin / Prepa en Línea-SEP)</th>
+                <th>Rasgo clave de identificación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Metáfora</strong></td>
+                <td>Afecta al nivel léxico-semántico; comparación abreviada y elíptica (sin el verbo ni nexo comparativo) que involucra más de una palabra.</td>
+                <td>Identificación directa entre dos términos (<em>«rizos de oro»</em>, <em>«eres una luz»</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Comparación (Símil)</strong></td>
+                <td>De menor dimensión retórica que la metáfora; realza un objeto o fenómeno manifestando paralelismo, homología o similitud mediante un nexo.</td>
+                <td>Presencia explícita de término comparativo (<em>como</em>, <em>cual</em>, <em>semejante a</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Hipérbole</strong></td>
+                <td>Exageración o audacia retórica que subraya lo dicho con la intención de trascender y rebasar lo verosímil hasta lo increíble.</td>
+                <td>Desmesura intencional con fin estético o emocional.</td>
+              </tr>
+              <tr>
+                <td><strong>Oxímoron</strong></td>
+                <td>Tropo que resulta de la relación sintáctica directa de dos antónimos en una misma expresión.</td>
+                <td>Unión inmediata de conceptos opuestos (ej. <em>silencio atronador</em>, <em>hielo abrasador</em>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 3.3 DRAMÁTICA -->
+        <h3 class="subhead measure">3.3 Género dramático</h3>
+        <div class="measure">
+          <p>
+            La <strong>dramática</strong> engloba al teatro y todos sus componentes: autor, obra, espacio físico, actores, caracterización, musicalización, efectos especiales y público. Consiste en obras —escritas en verso o en prosa— concebidas para ser representadas por actores ante espectadores mediante un diálogo directo, natural y sencillo en un escenario. Tiene sus orígenes en la <strong>Grecia clásica</strong>, en representaciones al aire libre en honor a <strong>Dioniso</strong> (dios del vino) acompañadas de canto y danza, donde los sacerdotes actuaban rodeados por el público.
+          </p>
+          <p>
+            Toda obra dramática posee una <strong>doble naturaleza</strong>: funciona tanto como texto literario leído cuanto como espectáculo representado. Sus elementos esenciales son la <strong>trama</strong> (acciones y diálogos contrapuestos que generan conflicto), las <strong>acotaciones</strong> (indicaciones del autor para orientar la puesta en escena), la <strong>interpretación de personajes</strong> (capacidad del actor para volver verosímil su papel) y la <strong>clasificación de personajes</strong> (protagonistas, antagonistas, principales y secundarios). Externamente se divide por lo general en <strong>tres actos</strong> —a veces dos o cuatro— separados por la caída del telón, y cada acto se subdivide en pequeñas unidades espacio-temporales llamadas <strong>escenas</strong>.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subgénero dramático</th>
+                <th>Obra representativa</th>
+                <th>Autor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tragedia</strong></td>
+                <td><em>Edipo rey</em></td>
+                <td>Sófocles</td>
+              </tr>
+              <tr>
+                <td><strong>Tragedia (caso de estudio)</strong></td>
+                <td><em>Hamlet</em></td>
+                <td>William Shakespeare</td>
+              </tr>
+              <tr>
+                <td><strong>Comedia</strong></td>
+                <td><em>La verdad sospechosa</em></td>
+                <td>Juan Ruiz de Alarcón y Mendoza</td>
+              </tr>
+              <tr>
+                <td><strong>Tragicomedia / Drama</strong></td>
+                <td><em>Fuente Ovejuna</em></td>
+                <td>Lope de Vega</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TALLER 2: CLASIFICADOR DE GÉNEROS Y SUBGÉNEROS -->
+        <div class="workshop-panel" id="taller-2">
+          <div class="workshop-header">
+            <div>
+              <span class="kicker">Taller interactivo 02</span>
+              <h3 class="workshop-title">Clasificador de géneros y subgéneros literarios</h3>
+            </div>
+            <span class="workshop-status" id="status-t2">0 / 9 clasificados</span>
+          </div>
+          <p class="measure">
+            Asigna cada subgénero u obra canónica citada en las fuentes al género literario al que pertenece (<strong>Narrativa</strong>, <strong>Lírica</strong> o <strong>Dramática</strong>).
+          </p>
+          <div id="t2-container"></div>
+          <div class="workshop-footer">
+            <span class="workshop-status" id="t2-score-line">Aciertos: 0 de 9</span>
+            <button type="button" class="btn btn-secondary" onclick="resetWorkshop2()">Reiniciar taller 02</button>
+          </div>
+        </div>
+
+        <!-- TALLER 3: FIGURAS RETÓRICAS -->
+        <div class="workshop-panel" id="taller-3">
+          <div class="workshop-header">
+            <div>
+              <span class="kicker">Taller interactivo 03</span>
+              <h3 class="workshop-title">Taller de figuras retóricas (Helena Beristáin)</h3>
+            </div>
+            <span class="workshop-status" id="status-t3">0 / 6 identificados</span>
+          </div>
+          <p class="measure">
+            Identifica si cada fragmento emplea <strong>metáfora</strong>, <strong>comparación</strong>, <strong>hipérbole</strong> u <strong>oxímoron</strong> según las definiciones de <em>Diccionario de retórica y poética</em> y el material del curso.
+          </p>
+          <div id="t3-container"></div>
+          <div class="workshop-footer">
+            <span class="workshop-status" id="t3-score-line">Aciertos: 0 de 6</span>
+            <button type="button" class="btn btn-secondary" onclick="resetWorkshop3()">Reiniciar taller 03</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPÍTULO IV -->
+      <section id="cap-4" class="reveal-section">
+        <div class="section-header">
+          <span class="kicker">Capítulo IV</span>
+          <h2 class="section-heading">Análisis literario de fondo y forma</h2>
+        </div>
+
+        <div class="measure">
+          <p class="drop-cap">
+            Basado en el manual <em>Taller de lecturas literarias</em> de <strong>María Esther González</strong> (UANL, 1984), el análisis riguroso de un texto exige distinguir entre su <strong>fondo</strong> (lo que se dice: ideas, pensamientos, emociones y problemas comunicados) y su <strong>forma</strong> (cómo se dice: escritura en verso o prosa y división estructural). Esta lectura metódica avanza en tres etapas sucesivas: <strong>1. Lectura detallada y comprensión</strong>, <strong>2. Análisis de la lectura</strong> y <strong>3. Interpretación de la lectura</strong>.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="ruled-card">
+            <span class="tag-pill tag-pill-oxblood">Dimensión interna · Fondo</span>
+            <h4 class="ruled-card-title">Argumento, tema, acción, tiempo, espacio y personajes</h4>
+            <p><strong>Argumento:</strong> síntesis de los hechos (<em>¿Qué sucede en la obra?</em>).</p>
+            <p><strong>Tema:</strong> idea central que articula el sentido (<em>¿Cuál es la idea central?</em>).</p>
+            <p><strong>Acción:</strong> sucesos agrupados en exposición, nudo y desenlace.</p>
+            <p><strong>Tiempo:</strong> <em>objetivo o cronológico</em> (horas y días explícitos) frente a <em>subjetivo o psicológico</em> (duración vivida en la mente de un personaje).</p>
+            <p><strong>Espacio y personajes:</strong> lugar o lugares donde ocurre la acción (<em>¿Dónde?</em>) y seres con rasgos físicos, psicológicos y emocionales (principales, secundarios o ambientales).</p>
+          </article>
+
+          <article class="ruled-card">
+            <span class="tag-pill">Dimensión externa · Forma</span>
+            <h4 class="ruled-card-title">Modo de escritura y arquitectura del texto</h4>
+            <p>Responde a dos preguntas directrices: <em>¿Cómo está escrita la obra (verso o prosa)?</em> y <em>¿Cómo se proyectan las ideas?</em></p>
+            <p>En la narrativa observa la prosa, los capítulos y las secuencias discursivas; en la lírica examina la disposición en versos, estrofas, métrica, ritmo y rima (o verso libre); en la dramática atiende la escritura en diálogo directo, las acotaciones escénicas y la segmentación en actos y escenas.</p>
+          </article>
+        </div>
+
+        <!-- TALLER 4: LABORATORIO DE FONDO Y FORMA -->
+        <div class="workshop-panel" id="taller-4">
+          <div class="workshop-header">
+            <div>
+              <span class="kicker">Taller interactivo 04</span>
+              <h3 class="workshop-title">Laboratorio de análisis de fondo y forma</h3>
+            </div>
+            <span class="workshop-status" id="status-t4">0 / 4 obras analizadas</span>
+          </div>
+          <p class="measure">
+            Selecciona una de las obras referenciadas en las fuentes del módulo para inspeccionar su ficha literaria y responder el análisis guiado de fondo y forma.
+          </p>
+
+          <div class="arc-controls" role="group" aria-label="Seleccionar obra para análisis" id="lab-tabs">
+            <button type="button" class="btn btn-secondary" aria-pressed="true" data-lab="0" onclick="selectLabCase(0)">Nos han dado la tierra (Rulfo)</button>
+            <button type="button" class="btn btn-secondary" aria-pressed="false" data-lab="1" onclick="selectLabCase(1)">Sinfonía en gris mayor (Darío)</button>
+            <button type="button" class="btn btn-secondary" aria-pressed="false" data-lab="2" onclick="selectLabCase(2)">Hamlet (Shakespeare)</button>
+            <button type="button" class="btn btn-secondary" aria-pressed="false" data-lab="3" onclick="selectLabCase(3)">Fuente Ovejuna (Lope de Vega)</button>
+          </div>
+
+          <div class="lab-layout" id="lab-stage"></div>
+
+          <div class="workshop-footer">
+            <span class="workshop-status" id="t4-score-line">Aciertos en el laboratorio: 0 de 12</span>
+            <button type="button" class="btn btn-secondary" onclick="resetWorkshop4()">Reiniciar laboratorio</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPÍTULO V: QUIZ INTEGRAL -->
+      <section id="cap-5" class="reveal-section">
+        <div class="section-header">
+          <span class="kicker">Capítulo V</span>
+          <h2 class="section-heading">Evaluación integral de comprensión literaria</h2>
+        </div>
+
+        <div class="workshop-panel" id="taller-5">
+          <div class="workshop-header">
+            <div>
+              <span class="kicker">Taller interactivo 05 · Opción múltiple</span>
+              <h3 class="workshop-title">Cuestionario general del módulo</h3>
+            </div>
+            <span class="workshop-status" id="status-t5">0 / 10 respondidas</span>
+          </div>
+          <p class="measure">
+            Verifica tu dominio sobre etimología, funciones del lenguaje, tratados teóricos, géneros literarios y categorías de fondo y forma. Cada reactivo muestra retroalimentación explicativa inmediata.
+          </p>
+          <div id="t5-container"></div>
+          <div class="workshop-footer">
+            <span class="workshop-status" id="t5-score-line">Calificación parcial: 0 de 10</span>
+            <button type="button" class="btn btn-secondary" onclick="resetWorkshop5()">Reiniciar cuestionario</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BIBLIOGRAFÍA Y FUENTES -->
+      <footer class="bibliography reveal-section">
+        <span class="kicker">Aparato crítico</span>
+        <h2 class="subhead" style="margin-top: var(--space-xs);">Fuentes académicas del cuaderno</h2>
+        <ul>
+          <li><strong>Prepa en Línea-SEP.</strong> <em>Módulo 4: Textos y visiones del mundo</em> — Materiales: <em>Textos literarios</em>, <em>Literatura</em>, <em>Fondo y forma</em>, <em>Narrativa</em>, <em>Lenguaje literario</em> y <em>Poesía y lírica</em>.</li>
+          <li><strong>González, María Esther (Martha Esther).</strong> <em>Taller de lecturas literarias</em>. México: Universidad Autónoma de Nuevo León (UANL), 1984.</li>
+          <li><strong>Navarro Tomás, Tomás.</strong> <em>Arte del verso</em> (estudio sobre las formas métricas y la rima).</li>
+          <li><strong>Beristáin, Helena.</strong> <em>Diccionario de retórica y poética</em> (categorización de las figuras retóricas).</li>
+          <li><strong>Cinvestav – Prepa en Línea-SEP.</strong> <em>Contenido en extenso. Módulo 4. Unidad I</em>. México, 2014.</li>
+          <li><strong>Giani, Carla / Editorial Etecé.</strong> <em>Lenguaje denotativo y connotativo</em>, Enciclopedia Concepto (con respaldo bibliográfico en M. A. Álvarez Calleja, 1990, y Pierre Guiraud, <em>La semiología</em>, Siglo XXI, 1979).</li>
+        </ul>
+      </footer>
+
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       DATOS DE LOS TALLERES (Cadenas con acento grave / backticks)
+       ============================================================ */
+
+    const ARC_STAGES = [
+      {
+        title: `1. Planteamiento (Exposición)`,
+        text: `Presenta el habla de los personajes que marcan el pulso de la historia, el estilo del autor, el tiempo en que transcurren los hechos y los escenarios iniciales donde surgen diálogos y acontecimientos.`
+      },
+      {
+        title: `2. Desarrollo o Nudo`,
+        text: `Despliega las líneas argumentales mientras el narrador incrementa gradualmente la tensión dramática, equilibrando lenguaje y escenas para producir breves momentos climáticos.`
+      },
+      {
+        title: `3. Clímax`,
+        text: `Es el momento cumbre del relato; concentra la máxima tensión dramática, descubre los misterios acumulados y define el rumbo inevitable del desenlace.`
+      },
+      {
+        title: `4. Desenlace`,
+        text: `Resolución del conflicto. Mientras durante siglos las narraciones ofrecían una moralización final, en la literatura contemporánea suele cerrar con un fin inesperado, sin obviedades y abierto a un posible reinicio aún más tenso.`
+      }
+    ];
+
+    const T1_DATA = [
+      {
+        id: `t1_0`,
+        text: `«El rey tenía rizos rubios.»`,
+        answer: `denotativo`,
+        why: `Las palabras se interpretan de manera literal, sin ambigüedades ni sentido figurado.`
+      },
+      {
+        id: `t1_1`,
+        text: `«El rey tenía rizos de oro.»`,
+        answer: `connotativo`,
+        why: `La construcción «de oro» opera en sentido figurado para evocar el color dorado y el brillo del cabello.`
+      },
+      {
+        id: `t1_2`,
+        text: `«La noticia le cayó como un balde de agua fría.»`,
+        answer: `connotativo`,
+        why: `Expresa figuradamente un impacto emocional inesperado o desagradable, distinto al lavado físico con agua.`
+      },
+      {
+        id: `t1_3`,
+        text: `«Pablo usó un balde de agua fría para lavar el automóvil.»`,
+        answer: `denotativo`,
+        why: `Describe un hecho objetivo y material utilizando el significado literal del diccionario.`
+      },
+      {
+        id: `t1_4`,
+        text: `«En esta ciudad llevamos una vida de perros.»`,
+        answer: `connotativo`,
+        why: `Añade un juicio subjetivo sobre la dureza o precariedad de la existencia; no alude literalmente al animal.`
+      },
+      {
+        id: `t1_5`,
+        text: `«Los pájaros son animales voladores, emplumados y bípedos.»`,
+        answer: `denotativo`,
+        why: `Define un concepto biológico con exactitud y objetividad, propio del ámbito científico o educativo.`
+      },
+      {
+        id: `t1_6`,
+        text: `«Eres una luz en mi camino.»`,
+        answer: `connotativo`,
+        why: `«Luz» adquiere el valor simbólico y afectivo de guía, esperanza o compañía.`
+      },
+      {
+        id: `t1_7`,
+        text: `«Tengo hambre porque todavía no almorcé.»`,
+        answer: `denotativo`,
+        why: `Comunica una necesidad fisiológica literal, a diferencia de «tengo hambre de experiencias y conocimientos».`
+      }
+    ];
+
+    const T2_DATA = [
+      {
+        id: `t2_0`,
+        label: `Novela de no ficción (surgida en la década de 1960)`,
+        answer: `Narrativa`,
+        why: `Nació de la interacción profunda entre el periodismo y la literatura narrativa.`
+      },
+      {
+        id: `t2_1`,
+        label: `Égloga y madrigal`,
+        answer: `Lírica`,
+        why: `Son categorías asignadas a los poemas según el tipo y la cantidad de versos.`
+      },
+      {
+        id: `t2_2`,
+        label: `La verdad sospechosa (Juan Ruiz de Alarcón y Mendoza)`,
+        answer: `Dramática`,
+        why: `Obra representativa del subgénero dramático de la comedia.`
+      },
+      {
+        id: `t2_3`,
+        label: `Nos han dado la tierra (Juan Rulfo)`,
+        answer: `Narrativa`,
+        why: `Cuento señalado en las fuentes para identificar narrador, acción, marco y personajes.`
+      },
+      {
+        id: `t2_4`,
+        label: `Sinfonía en gris mayor (Rubén Darío)`,
+        answer: `Lírica`,
+        why: `Poema ejemplar donde se aprecian características externas e internas de la lírica.`
+      },
+      {
+        id: `t2_5`,
+        label: `Fuente Ovejuna (Lope de Vega)`,
+        answer: `Dramática`,
+        why: `Obra clásica citada en las fuentes como ejemplo de tragicomedia o drama teatral.`
+      },
+      {
+        id: `t2_6`,
+        label: `Mito, parábola y fábula`,
+        answer: `Narrativa`,
+        why: `Variantes del género narrativo junto con el cuento, la novela y la leyenda.`
+      },
+      {
+        id: `t2_7`,
+        label: `Elegía, oda e himno`,
+        answer: `Lírica`,
+        why: `Subgéneros poéticos que expresan emociones íntimas o colectivas en verso.`
+      },
+      {
+        id: `t2_8`,
+        label: `Edipo rey (Sófocles)`,
+        answer: `Dramática`,
+        why: `Obra emblemática de la tragedia clásica griega.`
+      }
+    ];
+
+    const T3_DATA = [
+      {
+        id: `t3_0`,
+        prompt: `«Tus cabellos son rayos de sol que iluminan la mañana.»`,
+        answer: `Metáfora`,
+        why: `Según Helena Beristáin, es una comparación abreviada y elíptica en el nivel léxico-semántico sin nexo comparativo.`
+      },
+      {
+        id: `t3_1`,
+        prompt: `«Sus palabras caían suaves como lluvia sobre la tierra seca.»`,
+        answer: `Comparación`,
+        why: `Establece una relación explícita de similitud o paralelismo mediante el término comparativo «como».`
+      },
+      {
+        id: `t3_2`,
+        prompt: `«Lloró un océano infinito capaz de ahogar las montañas.»`,
+        answer: `Hipérbole`,
+        why: `Exageración retórica que rebasa deliberadamente lo verosímil hasta lo increíble con intención emocional.`
+      },
+      {
+        id: `t3_3`,
+        prompt: `«Vivía atrapado en un silencio atronador y una oscura claridad.»`,
+        answer: `Oxímoron`,
+        why: `Relación sintáctica directa de dos antónimos («silencio / atronador», «oscura / claridad»).`
+      },
+      {
+        id: `t3_4`,
+        prompt: `«El tiempo es un río silencioso que nunca detiene su cauce.»`,
+        answer: `Metáfora`,
+        why: `Identifica directamente «tiempo» con «río silencioso» sin emplear un nexo comparativo explícito.`
+      },
+      {
+        id: `t3_5`,
+        prompt: `«El corazón le latía veloz cual tambor en vísperas de batalla.»`,
+        answer: `Comparación`,
+        why: `Realza un fenómeno físico vinculándolo con otro mediante el nexo comparativo «cual».`
+      }
+    ];
+
+    const LAB_CASES = [
+      {
+        id: `lab_0`,
+        title: `Nos han dado la tierra`,
+        author: `Juan Rulfo`,
+        genre: `Narrativa (Cuento)`,
+        brief: `En el compendio de Textos literarios se señala este relato como modelo para reconocer los elementos básicos de una narración. Un grupo de campesinos camina interminablemente por un llano árido y caluroso tras la dotación de tierras estériles, dialogando bajo un sol implacable hasta avistar el pueblo.`,
+        questions: [
+          {
+            q: `¿Cómo está escrito (Forma) y qué subgénero representa?`,
+            options: [
+              `En verso medido; subgénero lírico de la égloga.`,
+              `En prosa narrativa; subgénero del cuento.`,
+              `En diálogo directo con acotaciones; drama en tres actos.`
+            ],
+            correct: 1,
+            why: `Pertenece a la narrativa escrita en prosa con estilo propio y fluidez discursiva propia del cuento.`
+          },
+          {
+            q: `Si analizamos el tiempo percibido por los caminantes ante la monotonía interminable del llano, ¿qué categoría del fondo destaca?`,
+            options: [
+              `Tiempo subjetivo o psicológico, pues la fatiga y desesperanza dilatan la duración en la mente del personaje.`,
+              `Tiempo únicamente escénico medido por la caída del telón.`,
+              `Ausencia de espacio y de marco narrativo.`
+            ],
+            correct: 0,
+            why: `María Esther González distingue entre el tiempo cronológico (horas/días) y el tiempo subjetivo o psicológico que transcurre en la conciencia del personaje.`
+          },
+          {
+            q: `¿Qué pregunta del análisis de fondo responde a «¿Cuál es la idea central?» (por ejemplo, la desilusión ante la reforma agraria)?`,
+            options: [
+              `El argumento.`,
+              `El tema.`,
+              `Las acotaciones.`
+            ],
+            correct: 1,
+            why: `El tema se define exactamente con la pregunta «¿Cuál es la idea central?», mientras el argumento responde a «¿Qué sucede en la obra?».`
+          }
+        ]
+      },
+      {
+        id: `lab_1`,
+        title: `Sinfonía en gris mayor`,
+        author: `Rubén Darío`,
+        genre: `Lírica (Poema)`,
+        brief: `Citado en las fuentes como ejemplo claro de las características externas e internas de la lírica. Evoca un puerto marino teñido de tonalidades grises, un viejo lobo de mar melancólico y una atmósfera sonora de cigarras y violines de la bruma.`,
+        questions: [
+          {
+            q: `En la forma externa de un poema tradicional como este, ¿qué elementos analizó exhaustivamente Tomás Navarro Tomás en «Arte del verso»?`,
+            options: [
+              `El uso de acotaciones teatrales y cambios de telón.`,
+              `La métrica, la rima y la disposición del verso.`,
+              `La novela de no ficción de la década de 1960.`
+            ],
+            correct: 1,
+            why: `Tomás Navarro Tomás estudió sistemáticamente las formas del verso, la medida silábica y la rima en su tratado «Arte del verso».`
+          },
+          {
+            q: `En un poema lírico que privilegia la emoción, el colorido y la ornamentación de la lengua, ¿qué ocurre con el «argumento» según el material «Poesía y lírica»?`,
+            options: [
+              `No puede deducirse fácilmente un argumento narrativo, a diferencia de los poemas épicos o anecdóticos.`,
+              `Siempre sigue el esquema de planteamiento, nudo y desenlace moralizante.`,
+              `Se sustituye por un conflicto entre protagonista y antagonista en escena.`
+            ],
+            correct: 0,
+            why: `Las fuentes precisan que solo en poemas anecdóticos o épicos se describe un argumento claro; en la lírica pura prima la emoción y la lengua ornamentada.`
+          },
+          {
+            q: `¿Cuál es la relación que crea «el sentido» en las características internas de la lírica?`,
+            options: [
+              `La unión entre características externas e internas que utiliza el autor para sensibilizar al lector.`,
+              `La suma de personajes secundarios y ambientales.`,
+              `La función puramente referencial del diccionario.`
+            ],
+            correct: 0,
+            why: `El sentido es la articulación entre la forma externa (verso, ritmo) y las vivencias internas (emociones, imagen poética) para conmover al lector.`
+          }
+        ]
+      },
+      {
+        id: `lab_2`,
+        title: `Hamlet`,
+        author: `William Shakespeare`,
+        genre: `Dramática (Tragedia)`,
+        brief: `Referenciada explícitamente en «Textos literarios» para apreciar las cuatro características principales del género dramático: trama conflictiva, acotaciones escénicas, interpretación actoral y clasificación de personajes.`,
+        questions: [
+          {
+            q: `¿Cómo se denomina a las indicaciones que orientan la puesta en escena (entradas, gestos, vestuario o iluminación)?`,
+            options: [
+              `Estrofas`,
+              `Acotaciones`,
+              `Metonimias`
+            ],
+            correct: 1,
+            why: `Las acotaciones son las sugerencias escritas por el dramaturgo para orientar la representación de la obra.`
+          },
+          {
+            q: `¿Qué concepto explica la «doble naturaleza» de una obra como Hamlet?`,
+            options: [
+              `Que combina lenguaje denotativo científico y periodístico.`,
+              `Que existe tanto como texto escrito para ser leído como espectáculo representado ante un público.`,
+              `Que alterna narrador en primera y segunda persona.`
+            ],
+            correct: 1,
+            why: `La dramática posee doble naturaleza: texto dramático escrito y representación teatral escénica.`
+          },
+          {
+            q: `En la estructura externa de la obra dramática, ¿qué son las pequeñas divisiones espacio-temporales al interior de cada acto?`,
+            options: [
+              `Escenas`,
+              `Parábolas`,
+              `Sujetos líricos`
+            ],
+            correct: 0,
+            why: `Los actos (marcados por el cierre del telón) se subdividen internamente en escenas.`
+          }
+        ]
+      },
+      {
+        id: `lab_3`,
+        title: `Fuente Ovejuna`,
+        author: `Lope de Vega`,
+        genre: `Dramática (Tragicomedia)`,
+        brief: `Incluida en la tabla de subgéneros dramáticos de Prepa en Línea-SEP como ejemplo canónico de tragicomedia. Retrata la rebelión colectiva de un pueblo frente al abuso de poder del comendador.`,
+        questions: [
+          {
+            q: `En la clasificación dramática de personajes de las fuentes, ¿quién encarna la fuerza opuesta al protagonista que genera el conflicto de la trama?`,
+            options: [
+              `El antagonista`,
+              `El personaje ambiental`,
+              `El objeto lírico`
+            ],
+            correct: 0,
+            why: `Las acciones contrapuestas entre protagonista y antagonista generan la tensión conflictiva de la trama.`
+          },
+          {
+            q: `Si Lope de Vega escribe sus parlamentos en verso para ser recitados por actores en un escenario sin narrador intermediario, ¿qué elemento formal define al género?`,
+            options: [
+              `El diálogo directo, natural y sencillo frente al público.`,
+              `La voz pasiva del narrador omnisciente.`,
+              `La rima considerada como camisa de fuerza por las vanguardias.`
+            ],
+            correct: 0,
+            why: `Incluso escrita en verso o prosa, la dramática se define por el diálogo directo de los personajes representado en un escenario.`
+          },
+          {
+            q: `Al estudiar el contexto de la obra según el módulo «Literatura», ¿qué permite conocer todo texto literario?`,
+            options: [
+              `Únicamente las reglas ortográficas del latín clásico.`,
+              `Elementos del momento histórico y la realidad en que fue escrito.`,
+              `Exclusivamente la biografía de los actores contemporáneos.`
+            ],
+            correct: 1,
+            why: `El escritor recrea su realidad en la obra, reflejando el momento histórico y el contexto cultural en que surge.`
+          }
+        ]
+      }
+    ];
+
+    const T5_DATA = [
+      {
+        id: `q_0`,
+        prompt: `¿Cuál es el origen etimológico de la palabra «literatura» según el material del Módulo 4?`,
+        options: [
+          `Del griego «lira», instrumento de cuerda que acompañaba el canto.`,
+          `Del vocablo latino «litera» o «litterae», cuyo significado es «letras».`,
+          `Del latín «dramaticus», vinculado al culto de Dioniso.`,
+          `Del vocablo griego «poiesis», referido exclusivamente a la rima.`
+        ],
+        correct: 1,
+        why: `Fuente «Literatura AUD»: deriva del vocablo latino litera o litterae («letras») y designa el uso artístico de la palabra escrita.`
+      },
+      {
+        id: `q_1`,
+        prompt: `¿Qué función del lenguaje predomina en el enunciado «¡Qué feliz estoy!»?`,
+        options: [
+          `Referencial, porque informa un dato verificable.`,
+          `Apelativa, porque busca modificar la conducta del oyente.`,
+          `Emotiva, porque expresa sentimientos o estados de ánimo.`,
+          `Denotativa de diccionario científico.`
+        ],
+        correct: 2,
+        why: `Fuente «Lenguaje literario»: la función emotiva manifiesta sentimientos o estados de ánimo del emisor.`
+      },
+      {
+        id: `q_2`,
+        prompt: `Sobre la relación entre lenguaje denotativo y connotativo, ¿qué afirma la Enciclopedia Concepto?`,
+        options: [
+          `Son excluyentes: una misma palabra jamás puede usarse de forma denotativa y connotativa.`,
+          `Rara vez existen por separado; suelen emplearse conjuntamente, predominando uno según el evento comunicativo.`,
+          `El denotativo solo aparece en refranes y el connotativo solo en textos científicos.`,
+          `El lenguaje connotativo carece de relación con el contexto cultural o geográfico.`
+        ],
+        correct: 1,
+        why: `Fuente «Lenguaje denotativo y connotativo»: ambos se usan de manera conjunta en la comunicación y una misma palabra puede cambiar de régimen según el enunciado.`
+      },
+      {
+        id: `q_3`,
+        prompt: `¿Cómo opera el narrador en «forma dialéctica» dentro de un texto narrativo?`,
+        options: [
+          `De modo imperceptible y omnisciente mediante voz pasiva.`,
+          `De modo abierto relatando exclusivamente en primera persona.`,
+          `Estableciendo un diálogo en segunda persona.`,
+          `Mediante acotaciones teatrales al margen.`
+        ],
+        correct: 2,
+        why: `Fuente «Textos literarios»: distingue tres modos del narrador: abierto (1ª persona), dialéctico (2ª persona) e imperceptible (omnisciente).`
+      },
+      {
+        id: `q_4`,
+        prompt: `¿Qué transformación sufrió el «desenlace» al pasar de la narrativa tradicional a la literatura contemporánea?`,
+        options: [
+          `Pasó de incluir una moralización del problema a cerrar con un fin inesperado, sin obviedades y con posibilidad de reinicio tenso.`,
+          `Eliminó por completo el clímax y el planteamiento inicial.`,
+          `Se volvió obligatorio escribir todo desenlace en verso alejandrino.`,
+          `Adoptó siempre la forma de diálogo teatral en tres actos.`
+        ],
+        correct: 0,
+        why: `Fuente «Narrativa»: durante siglos el desenlace contenía una carga moralizante, mientras la narrativa contemporánea prefiere finales inesperados y abiertos.`
+      },
+      {
+        id: `q_5`,
+        prompt: `¿Qué cuestionaron las vanguardias literarias respecto a la rima tradicional estudiada desde la Edad Media por Tomás Navarro Tomás?`,
+        options: [
+          `Exigieron volver estrictamente al mester de clerecía y las sílabas simétricas.`,
+          `La consideraron una «camisa de fuerza» innecesaria y defendieron el verso libre.`,
+          `Prohibieron el uso de adjetivos calificativos en la poesía.`,
+          `Trasladaron la rima al género periodístico de no ficción.`
+        ],
+        correct: 1,
+        why: `Fuente «Poesía y lírica»: las vanguardias juzgaron la rima como una «camisa de fuerza» y demostraron las capacidades del verso libre.`
+      },
+      {
+        id: `q_6`,
+        prompt: `En poesía, ¿qué diferencia al «sujeto lírico» del «objeto lírico»?`,
+        options: [
+          `El sujeto lírico es siempre el autor real y el objeto lírico es el libro impreso.`,
+          `El sujeto lírico es la voz que habla en el poema; el objeto lírico es aquello de lo que se está hablando.`,
+          `El sujeto lírico solo existe en poemas épicos y el objeto lírico en comedias.`,
+          `Ambos términos son sinónimos exactos de la métrica.`
+        ],
+        correct: 1,
+        why: `Fuente «Poesía y lírica»: la voz hablante es el sujeto lírico (que puede encarnar en otro ser o lugar) y el referente temático es el objeto lírico.`
+      },
+      {
+        id: `q_7`,
+        prompt: `¿En qué tratado clásico se documentan las figuras retóricas básicas empleadas en la lírica según las fuentes?`,
+        options: [
+          `«Arte del verso», de Tomás Navarro Tomás.`,
+          `«Diccionario de retórica y poética», de Helena Beristáin.`,
+          `«Taller de lecturas literarias», de María Esther González.`,
+          `«La verdad sospechosa», de Juan Ruiz de Alarcón.`
+        ],
+        correct: 1,
+        why: `Fuente «Poesía y lírica»: las técnicas y figuras retóricas básicas de la lírica son descritas por Helena Beristáin en su «Diccionario de retórica y poética».`
+      },
+      {
+        id: `q_8`,
+        prompt: `¿A qué deidad griega se rendía culto en las representaciones originales de la dramática clásica?`,
+        options: [
+          `Apolo, dios de la música.`,
+          `Atenea, diosa de la sabiduría.`,
+          `Dioniso, dios del vino.`,
+          `Zeus, padre del Olimpo.`
+        ],
+        correct: 2,
+        why: `Fuente «Textos literarios»: en la Grecia clásica realizaban representaciones al aire libre con canto y danza como culto a Dioniso.`
+      },
+      {
+        id: `q_9`,
+        prompt: `En el análisis de fondo y forma propuesto por María Esther González (UANL, 1984), ¿cuál es el orden correcto de los tres pasos?`,
+        options: [
+          `1. Interpretación -> 2. Memorización -> 3. Análisis métrico.`,
+          `1. Lectura detallada y comprensión -> 2. Análisis de la lectura -> 3. Interpretación de la lectura.`,
+          `1. Análisis de acotaciones -> 2. Lectura superficial -> 3. Redacción de epílogo.`,
+          `1. Clasificación de personajes -> 2. Lectura en voz alta -> 3. Resumen denotativo.`
+        ],
+        correct: 1,
+        why: `Fuente «Fondo y forma»: establece tres pasos secuenciales: lectura detallada y comprensión, análisis de la lectura e interpretación.`
+      }
+    ];
+
+    /* ============================================================
+       ESTADO PERSISTENTE (notebookAppApi)
+       ============================================================ */
+    let appState = {
+      t1: {},
+      t2: {},
+      t3: {},
+      t4: {},
+      t5: {},
+      activeArc: 0,
+      activeLab: 0
+    };
+
+    async function saveState() {
+      updateGlobalProgress();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Silencioso en previsualización local sin host */
+      }
+    }
+
+    function updateGlobalProgress() {
+      const t1Keys = Object.keys(appState.t1);
+      const t2Keys = Object.keys(appState.t2);
+      const t3Keys = Object.keys(appState.t3);
+      const t4Keys = Object.keys(appState.t4);
+      const t5Keys = Object.keys(appState.t5);
+
+      const t1Ok = T1_DATA.filter(function(item) { return appState.t1[item.id] === item.answer; }).length;
+      const t2Ok = T2_DATA.filter(function(item) { return appState.t2[item.id] === item.answer; }).length;
+      const t3Ok = T3_DATA.filter(function(item) { return appState.t3[item.id] === item.answer; }).length;
+
+      let t4Answered = 0;
+      let t4Ok = 0;
+      let labsDone = 0;
+      LAB_CASES.forEach(function(lab) {
+        let labCount = 0;
+        lab.questions.forEach(function(q, qi) {
+          const key = lab.id + `_` + qi;
+          if (typeof appState.t4[key] === 'number') {
+            t4Answered++;
+            labCount++;
+            if (appState.t4[key] === q.correct) t4Ok++;
+          }
+        });
+        if (labCount === lab.questions.length) labsDone++;
+      });
+
+      const t5Ok = T5_DATA.filter(function(item) { return appState.t5[item.id] === item.correct; }).length;
+
+      let workshopsDone = 0;
+      if (t1Keys.length === T1_DATA.length) workshopsDone++;
+      if (t2Keys.length === T2_DATA.length) workshopsDone++;
+      if (t3Keys.length === T3_DATA.length) workshopsDone++;
+      if (labsDone === LAB_CASES.length) workshopsDone++;
+      if (t5Keys.length === T5_DATA.length) workshopsDone++;
+
+      const totalItems = T1_DATA.length + T2_DATA.length + T3_DATA.length + 12 + T5_DATA.length; // 8 + 9 + 6 + 12 + 10 = 45
+      const totalAnswered = t1Keys.length + t2Keys.length + t3Keys.length + t4Answered + t5Keys.length;
+      const totalCorrect = t1Ok + t2Ok + t3Ok + t4Ok + t5Ok;
+      const pct = Math.round((totalAnswered / totalItems) * 100);
+
+      const elW = document.getElementById('stat-workshops');
+      const elS = document.getElementById('stat-score');
+      const elP = document.getElementById('stat-pct');
+      const elN = document.getElementById('stat-note');
+
+      if (elW) elW.textContent = workshopsDone + ` / 5`;
+      if (elS) elS.textContent = totalCorrect + ` / ` + totalItems;
+      if (elP) elP.textContent = pct + `%`;
+      if (elN) {
+        if (totalAnswered === 0) {
+          elN.textContent = `Inicia cualquier taller para guardar tu avance`;
+        } else if (pct === 100) {
+          elN.textContent = `Cuaderno completado con ` + totalCorrect + ` aciertos`;
+        } else {
+          elN.textContent = totalAnswered + ` de ` + totalItems + ` reactivos respondidos`;
+        }
+      }
+
+      const st1 = document.getElementById('status-t1');
+      const sc1 = document.getElementById('t1-score-line');
+      if (st1) st1.textContent = t1Keys.length + ` / ` + T1_DATA.length + ` clasificados`;
+      if (sc1) sc1.textContent = `Aciertos: ` + t1Ok + ` de ` + T1_DATA.length;
+
+      const st2 = document.getElementById('status-t2');
+      const sc2 = document.getElementById('t2-score-line');
+      if (st2) st2.textContent = t2Keys.length + ` / ` + T2_DATA.length + ` clasificados`;
+      if (sc2) sc2.textContent = `Aciertos: ` + t2Ok + ` de ` + T2_DATA.length;
+
+      const st3 = document.getElementById('status-t3');
+      const sc3 = document.getElementById('t3-score-line');
+      if (st3) st3.textContent = t3Keys.length + ` / ` + T3_DATA.length + ` identificados`;
+      if (sc3) sc3.textContent = `Aciertos: ` + t3Ok + ` de ` + T3_DATA.length;
+
+      const st4 = document.getElementById('status-t4');
+      const sc4 = document.getElementById('t4-score-line');
+      if (st4) st4.textContent = labsDone + ` / ` + LAB_CASES.length + ` obras analizadas`;
+      if (sc4) sc4.textContent = `Aciertos en el laboratorio: ` + t4Ok + ` de 12`;
+
+      const st5 = document.getElementById('status-t5');
+      const sc5 = document.getElementById('t5-score-line');
+      if (st5) st5.textContent = t5Keys.length + ` / ` + T5_DATA.length + ` respondidas`;
+      if (sc5) sc5.textContent = `Calificación parcial: ` + t5Ok + ` de ` + T5_DATA.length;
+    }
+
+    /* ============================================================
+       EXPLORADOR DE CURVA NARRATIVA
+       ============================================================ */
+    function selectArcStage(idx) {
+      appState.activeArc = idx;
+      const buttons = document.querySelectorAll('[data-arc]');
+      buttons.forEach(function(btn) {
+        const isCurrent = Number(btn.getAttribute('data-arc')) === idx;
+        btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      });
+
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById('arc-dot-' + i);
+        if (dot) {
+          dot.setAttribute('r', i === idx ? '8' : '6');
+          dot.setAttribute('fill', i === idx ? 'var(--primary)' : 'var(--data-context)');
+        }
+      }
+
+      const stage = ARC_STAGES[idx];
+      const titleEl = document.getElementById('arc-detail-title');
+      const textEl = document.getElementById('arc-detail-text');
+      if (titleEl && stage) titleEl.textContent = stage.title;
+      if (textEl && stage) textEl.textContent = stage.text;
+      saveState();
+    }
+
+    /* ============================================================
+       TALLER 1: DENOTATIVO VS CONNOTATIVO
+       ============================================================ */
+    function renderWorkshop1() {
+      const container = document.getElementById('t1-container');
+      if (!container) return;
+      let html = '';
+      T1_DATA.forEach(function(item, index) {
+        const chosen = appState.t1[item.id];
+        const isAnswered = typeof chosen === 'string';
+        const isCorrect = isAnswered && chosen === item.answer;
+
+        const denClass = isAnswered
+          ? (chosen === 'denotativo' ? (isCorrect ? 'choice-btn is-correct' : 'choice-btn is-wrong') : (item.answer === 'denotativo' ? 'choice-btn is-correct' : 'choice-btn'))
+          : 'choice-btn';
+        const conClass = isAnswered
+          ? (chosen === 'connotativo' ? (isCorrect ? 'choice-btn is-correct' : 'choice-btn is-wrong') : (item.answer === 'connotativo' ? 'choice-btn is-correct' : 'choice-btn'))
+          : 'choice-btn';
+
+        html += `<div class="workshop-item">
+          <p class="item-prompt"><strong>` + (index + 1) + `.</strong> ` + item.text + `</p>
+          <div class="option-row">
+            <button type="button" class="` + denClass + `" onclick="answerT1('` + item.id + `', 'denotativo')">Lenguaje denotativo</button>
+            <button type="button" class="` + conClass + `" onclick="answerT1('` + item.id + `', 'connotativo')">Lenguaje connotativo</button>
+          </div>`;
+        if (isAnswered) {
+          html += `<div class="feedback-box ` + (isCorrect ? 'is-correct' : 'is-wrong') + `">
+            <span class="feedback-label">` + (isCorrect ? `Correcto` : `Revisión — Respuesta: ` + item.answer) + `</span>
+            ` + item.why + `
+          </div>`;
+        }
+        html += `</div>`;
+      });
+      container.innerHTML = html;
+      updateGlobalProgress();
+    }
+
+    function answerT1(id, val) {
+      appState.t1[id] = val;
+      renderWorkshop1();
+      saveState();
+    }
+
+    function resetWorkshop1() {
+      appState.t1 = {};
+      renderWorkshop1();
+      saveState();
+    }
+
+    /* ============================================================
+       TALLER 2: GÉNEROS Y SUBGÉNEROS
+       ============================================================ */
+    function renderWorkshop2() {
+      const container = document.getElementById('t2-container');
+      if (!container) return;
+      const genres = [`Narrativa`, `Lírica`, `Dramática`];
+      let html = '';
+      T2_DATA.forEach(function(item, index) {
+        const chosen = appState.t2[item.id];
+        const isAnswered = typeof chosen === 'string';
+        const isCorrect = isAnswered && chosen === item.answer;
+
+        html += `<div class="workshop-item">
+          <p class="item-prompt"><strong>` + (index + 1) + `.</strong> ` + item.label + `</p>
+          <div class="option-row">`;
+        genres.forEach(function(g) {
+          let cls = 'choice-btn';
+          if (isAnswered) {
+            if (chosen === g) {
+              cls = isCorrect ? 'choice-btn is-correct' : 'choice-btn is-wrong';
+            } else if (item.answer === g) {
+              cls = 'choice-btn is-correct';
+            }
+          }
+          html += `<button type="button" class="` + cls + `" onclick="answerT2('` + item.id + `', '` + g + `')">` + g + `</button>`;
+        });
+        html += `</div>`;
+        if (isAnswered) {
+          html += `<div class="feedback-box ` + (isCorrect ? 'is-correct' : 'is-wrong') + `">
+            <span class="feedback-label">` + (isCorrect ? `Correcto` : `Revisión — Género: ` + item.answer) + `</span>
+            ` + item.why + `
+          </div>`;
+        }
+        html += `</div>`;
+      });
+      container.innerHTML = html;
+      updateGlobalProgress();
+    }
+
+    function answerT2(id, val) {
+      appState.t2[id] = val;
+      renderWorkshop2();
+      saveState();
+    }
+
+    function resetWorkshop2() {
+      appState.t2 = {};
+      renderWorkshop2();
+      saveState();
+    }
+
+    /* ============================================================
+       TALLER 3: FIGURAS RETÓRICAS
+       ============================================================ */
+    function renderWorkshop3() {
+      const container = document.getElementById('t3-container');
+      if (!container) return;
+      const tropes = [`Metáfora`, `Comparación`, `Hipérbole`, `Oxímoron`];
+      let html = '';
+      T3_DATA.forEach(function(item, index) {
+        const chosen = appState.t3[item.id];
+        const isAnswered = typeof chosen === 'string';
+        const isCorrect = isAnswered && chosen === item.answer;
+
+        html += `<div class="workshop-item">
+          <p class="item-prompt"><strong>` + (index + 1) + `.</strong> <em>` + item.prompt + `</em></p>
+          <div class="option-grid">`;
+        tropes.forEach(function(t) {
+          let cls = 'choice-btn';
+          if (isAnswered) {
+            if (chosen === t) {
+              cls = isCorrect ? 'choice-btn is-correct' : 'choice-btn is-wrong';
+            } else if (item.answer === t) {
+              cls = 'choice-btn is-correct';
+            }
+          }
+          html += `<button type="button" class="` + cls + `" onclick="answerT3('` + item.id + `', '` + t + `')">` + t + `</button>`;
+        });
+        html += `</div>`;
+        if (isAnswered) {
+          html += `<div class="feedback-box ` + (isCorrect ? 'is-correct' : 'is-wrong') + `">
+            <span class="feedback-label">` + (isCorrect ? `Correcto` : `Revisión — Figura: ` + item.answer) + `</span>
+            ` + item.why + `
+          </div>`;
+        }
+        html += `</div>`;
+      });
+      container.innerHTML = html;
+      updateGlobalProgress();
+    }
+
+    function answerT3(id, val) {
+      appState.t3[id] = val;
+      renderWorkshop3();
+      saveState();
+    }
+
+    function resetWorkshop3() {
+      appState.t3 = {};
+      renderWorkshop3();
+      saveState();
+    }
+
+    /* ============================================================
+       TALLER 4: LABORATORIO DE FONDO Y FORMA
+       ============================================================ */
+    function selectLabCase(idx) {
+      appState.activeLab = idx;
+      const buttons = document.querySelectorAll('[data-lab]');
+      buttons.forEach(function(btn) {
+        const isCurrent = Number(btn.getAttribute('data-lab')) === idx;
+        btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      });
+      renderLabStage();
+      saveState();
+    }
+
+    function renderLabStage() {
+      const stage = document.getElementById('lab-stage');
+      if (!stage) return;
+      const lab = LAB_CASES[appState.activeLab] || LAB_CASES[0];
+
+      let leftHtml = `<aside class="lab-dossier" aria-label="Ficha de la obra">
+        <span class="tag-pill">` + lab.genre + `</span>
+        <h4 class="ruled-card-title" style="margin-top: var(--space-xs);">` + lab.title + `</h4>
+        <p style="font-style:italic; color: var(--on-surface-variant); margin-bottom: var(--space-md);">Autor: ` + lab.author + `</p>
+        <p style="margin-bottom:0;">` + lab.brief + `</p>
+      </aside>`;
+
+      let rightHtml = `<div>`;
+      lab.questions.forEach(function(qObj, qi) {
+        const key = lab.id + `_` + qi;
+        const chosen = appState.t4[key];
+        const isAnswered = typeof chosen === 'number';
+        const isCorrect = isAnswered && chosen === qObj.correct;
+
+        rightHtml += `<div class="workshop-item" style="padding-top: 0;">
+          <p class="item-prompt"><strong>` + (qi + 1) + `.</strong> ` + qObj.q + `</p>
+          <div style="display:grid; gap: var(--space-xs);">`;
+
+        qObj.options.forEach(function(opt, oi) {
+          let cls = 'choice-btn';
+          if (isAnswered) {
+            if (chosen === oi) {
+              cls = isCorrect ? 'choice-btn is-correct' : 'choice-btn is-wrong';
+            } else if (qObj.correct === oi) {
+              cls = 'choice-btn is-correct';
+            }
+          }
+          rightHtml += `<button type="button" class="` + cls + `" onclick="answerT4('` + key + `', ` + oi + `)">` + opt + `</button>`;
+        });
+
+        rightHtml += `</div>`;
+        if (isAnswered) {
+          rightHtml += `<div class="feedback-box ` + (isCorrect ? 'is-correct' : 'is-wrong') + `">
+            <span class="feedback-label">` + (isCorrect ? `Análisis correcto` : `Revisión analítica`) + `</span>
+            ` + qObj.why + `
+          </div>`;
+        }
+        rightHtml += `</div>`;
+      });
+      rightHtml += `</div>`;
+
+      stage.innerHTML = leftHtml + rightHtml;
+      updateGlobalProgress();
+    }
+
+    function answerT4(key, optIdx) {
+      appState.t4[key] = optIdx;
+      renderLabStage();
+      saveState();
+    }
+
+    function resetWorkshop4() {
+      appState.t4 = {};
+      renderLabStage();
+      saveState();
+    }
+
+    /* ============================================================
+       TALLER 5: QUIZ INTEGRAL DE OPCIÓN MÚLTIPLE
+       ============================================================ */
+    function renderWorkshop5() {
+      const container = document.getElementById('t5-container');
+      if (!container) return;
+      let html = '';
+      T5_DATA.forEach(function(item, index) {
+        const chosen = appState.t5[item.id];
+        const isAnswered = typeof chosen === 'number';
+        const isCorrect = isAnswered && chosen === item.correct;
+
+        html += `<div class="workshop-item">
+          <p class="item-prompt"><strong>` + (index + 1) + `.</strong> ` + item.prompt + `</p>
+          <div style="display:grid; gap: var(--space-xs);">`;
+
+        item.options.forEach(function(opt, oi) {
+          let cls = 'choice-btn';
+          if (isAnswered) {
+            if (chosen === oi) {
+              cls = isCorrect ? 'choice-btn is-correct' : 'choice-btn is-wrong';
+            } else if (item.correct === oi) {
+              cls = 'choice-btn is-correct';
+            }
+          }
+          html += `<button type="button" class="` + cls + `" onclick="answerT5('` + item.id + `', ` + oi + `)">` + opt + `</button>`;
+        });
+
+        html += `</div>`;
+        if (isAnswered) {
+          html += `<div class="feedback-box ` + (isCorrect ? 'is-correct' : 'is-wrong') + `">
+            <span class="feedback-label">` + (isCorrect ? `Correcto` : `Incorrecto — Respuesta fundamentada`) + `</span>
+            ` + item.why + `
+          </div>`;
+        }
+        html += `</div>`;
+      });
+      container.innerHTML = html;
+      updateGlobalProgress();
+    }
+
+    function answerT5(id, optIdx) {
+      appState.t5[id] = optIdx;
+      renderWorkshop5();
+      saveState();
+    }
+
+    function resetWorkshop5() {
+      appState.t5 = {};
+      renderWorkshop5();
+      saveState();
+    }
+
+    /* ============================================================
+       REINICIO GLOBAL (CONFIRMACIÓN EN DOS PASOS SIN CONFIRM())
+       ============================================================ */
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmar reinicio total`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Reiniciar progreso`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reiniciar progreso`;
+      appState = {
+        t1: {},
+        t2: {},
+        t3: {},
+        t4: {},
+        t5: {},
+        activeArc: 0,
+        activeLab: 0
+      };
+      selectArcStage(0);
+      selectLabCase(0);
+      renderWorkshop1();
+      renderWorkshop2();
+      renderWorkshop3();
+      renderWorkshop5();
+      saveState();
+    }
+
+    /* ============================================================
+       ANIMACIÓN SUAVE AL SCROLL (IntersectionObserver)
+       ============================================================ */
+    function initScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) return;
+      const observer = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            entry.target.classList.remove('will-animate');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      sections.forEach(function(sec) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.92) {
+          sec.classList.add('will-animate');
+          observer.observe(sec);
+        }
+      });
+    }
+
+    /* ============================================================
+       INICIALIZACIÓN DE LA APLICACIÓN
+       ============================================================ */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.t1) appState.t1 = saved.t1;
+            if (saved.t2) appState.t2 = saved.t2;
+            if (saved.t3) appState.t3 = saved.t3;
+            if (saved.t4) appState.t4 = saved.t4;
+            if (saved.t5) appState.t5 = saved.t5;
+            if (typeof saved.activeArc === 'number') appState.activeArc = saved.activeArc;
+            if (typeof saved.activeLab === 'number') appState.activeLab = saved.activeLab;
+          }
+        }
+      } catch (err) {
+        /* Fallback limpio */
+      }
+
+      selectArcStage(appState.activeArc);
+      selectLabCase(appState.activeLab);
+      renderWorkshop1();
+      renderWorkshop2();
+      renderWorkshop3();
+      renderWorkshop5();
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

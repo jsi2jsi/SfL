@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Lectura exploratoria y analítica: guía de estudio interactiva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-soft: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --tag-amber-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #785008;
+      --warning-bg: #f8eed8;
+      --error-bg: #fbeaea;
+      --info-bg: #e7f0f3;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.04rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 66ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Briefing defining treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      max-width: 62ch;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--tag-amber-bg);
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Header & Progress strip */
+    .hero-block {
+      padding-top: var(--space-sm);
+    }
+    .progress-strip {
+      margin-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .progress-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .progress-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .stat-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .toc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+
+    /* Buttons & Controls */
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-soft);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--tag-amber-bg);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Section Layout */
+    .study-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .two-col-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Interactive Cycle / 4 Actions */
+    .action-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .action-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .action-tab-btn:hover {
+      background: var(--surface-container);
+    }
+    .action-tab-btn[aria-selected="true"] {
+      background: var(--info-bg);
+      box-shadow: inset 0 3px 0 0 var(--secondary), 0 0 0 1px var(--secondary);
+    }
+    .action-tab-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .action-detail-panel {
+      margin-top: var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    /* Encounters timeline strip */
+    .encounters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .encounter-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .encounter-card h4 {
+      font-size: 1.05rem;
+      color: var(--secondary);
+    }
+
+    /* Exercises Common */
+    .exercise-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .exercise-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .status-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .status-badge.done {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--secondary);
+      background: var(--info-bg);
+      font-size: 0.95rem;
+      display: none;
+    }
+    .feedback-box.visible { display: block; }
+    .feedback-box.success {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+      color: var(--on-surface);
+    }
+    .feedback-box.partial {
+      border-left-color: var(--warning);
+      background: var(--warning-bg);
+      color: var(--on-surface);
+    }
+    .feedback-box.error {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+      color: var(--on-surface);
+    }
+
+    /* Exercise 1: Classify rows */
+    .classify-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .classify-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(200px, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .styled-select, .styled-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .styled-textarea {
+      min-height: 96px;
+      padding: var(--space-md);
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .row-feedback {
+      grid-column: 1 / -1;
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .row-feedback.visible { display: block; }
+    .row-feedback.ok { background: var(--positive-bg); color: var(--positive); }
+    .row-feedback.bad { background: var(--error-bg); color: var(--error); }
+
+    /* Simulated Book Cover / Portada for Hypothesis */
+    .hypothesis-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .book-mockup {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border-left: 8px solid var(--primary-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .book-section-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      align-self: flex-start;
+      font-weight: 700;
+    }
+    .book-title-mock {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      line-height: 1.18;
+      font-weight: 600;
+      color: var(--on-secondary);
+    }
+    .book-meta-mock {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--tag-amber-bg);
+      border-top: 1px solid var(--border-soft);
+      padding-top: var(--space-sm);
+    }
+
+    /* Radio option cards */
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container);
+    }
+    .choice-btn[aria-pressed="true"] {
+      background: var(--info-bg);
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+    .choice-btn.is-correct {
+      background: var(--positive-bg);
+      box-shadow: 0 0 0 2px var(--positive);
+    }
+    .choice-btn.is-wrong {
+      background: var(--error-bg);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+    .choice-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Clues / Indicios explorer & interactive text */
+    .clues-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tool-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .tool-chip:hover { background: var(--surface-container); }
+    .tool-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tool-chip[data-tool="principal"][aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .tool-chip[data-tool="secundaria"][aria-pressed="true"] {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    .tool-chip[data-tool="dato"][aria-pressed="true"] {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .tool-chip[data-tool="conclusion"][aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    /* Sample Text Box */
+    .sample-passage {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 4px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+    .sample-passage-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .clue-target {
+      background: var(--surface-container);
+      border-bottom: 2px dashed var(--secondary);
+      padding: 0 3px;
+      border-radius: 2px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      line-height: inherit;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      display: inline;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .clue-target:hover {
+      background: var(--tag-amber-bg);
+    }
+    .clue-target.found {
+      background: var(--positive-bg);
+      border-bottom: 2px solid var(--positive);
+    }
+    .clue-target.wrong-flash {
+      background: var(--error-bg);
+      border-bottom: 2px solid var(--error);
+    }
+
+    /* Analytical sentence tagging */
+    .sentence-btn {
+      display: inline;
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid var(--outline-variant);
+      padding: 2px 3px;
+      margin: 0;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      border-radius: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .sentence-btn:hover {
+      background: var(--surface-container);
+    }
+    .sentence-btn[data-assigned="principal"] {
+      background: var(--info-bg);
+      border-bottom: 2px solid var(--secondary);
+    }
+    .sentence-btn[data-assigned="secundaria"] {
+      background: var(--warning-bg);
+      border-bottom: 2px solid var(--tertiary);
+    }
+    .sentence-btn[data-assigned="dato"] {
+      background: var(--positive-bg);
+      border-bottom: 2px solid var(--positive);
+    }
+    .sentence-btn[data-assigned="conclusion"] {
+      background: var(--tag-amber-bg);
+      border-bottom: 2px solid var(--primary);
+    }
+    .role-tag {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 1px 5px;
+      margin-left: 4px;
+      border-radius: 2px;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      vertical-align: middle;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Context Categories Explorer */
+    .context-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .context-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .context-item-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .context-item-card h4 {
+      font-size: 1rem;
+      color: var(--secondary);
+    }
+
+    /* Checklist for self-evaluation */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.9375rem;
+    }
+    .check-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Summary Scorecard */
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .score-tile {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .score-tile-val {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 560px) {
+      .classify-row { grid-template-columns: 1fr; }
+      .hypothesis-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive layout */
+    @media (max-width: 820px) {
+      .two-col-split { grid-template-columns: 1fr; }
+      .action-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .encounters-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md) var(--space-md) var(--space-2xl); gap: var(--space-lg); }
+      .progress-strip { grid-template-columns: 1fr; }
+      .action-tabs { grid-template-columns: 1fr; }
+      .figure-card, .exercise-card { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- CABECERA EDITORIAL / DOSSIER -->
+    <header class="hero-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Guía de estudio</span>
+          <span class="dossier-meta">Proceso lector · Textos y visiones del mundo</span>
+        </div>
+        <span class="dossier-meta">5 bloques teóricos · 5 prácticas interactivas</span>
+      </div>
+
+      <h1>Lectura exploratoria y lectura analítica: del primer indicio al sentido crítico</h1>
+      <p class="standfirst">Aprende a formular hipótesis de lectura, rastrear señalizaciones tipográficas, jerarquizar ideas principales y secundarias y situar cada texto en su contexto sociohistórico y cultural.</p>
+
+      <div class="progress-strip" aria-label="Progreso del estudiante">
+        <div class="progress-info">
+          <div class="progress-stats">
+            <span class="dossier-meta">Progreso de práctica:</span>
+            <span class="stat-figure" id="progress-count">0 / 5 ejercicios</span>
+            <span class="dossier-meta" id="progress-score">0 puntos acumulados</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress-bar-wrap">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="reset-all-btn" onclick="handleResetAll(this)">Reiniciar progreso</button>
+        </div>
+      </div>
+
+      <nav class="toc-row" aria-label="Índice de la guía">
+        <a class="toc-link" href="#sec-fundamentos"><span class="index-num">01</span> Qué es leer</a>
+        <a class="toc-link" href="#sec-exploratoria"><span class="index-num">02</span> Lectura exploratoria e hipótesis</a>
+        <a class="toc-link" href="#sec-analitica"><span class="index-num">03</span> Lectura analítica e ideas</a>
+        <a class="toc-link" href="#sec-contexto"><span class="index-num">04</span> Contexto sociohistórico</a>
+        <a class="toc-link" href="#sec-integrador"><span class="index-num">05</span> Desafío integrador</a>
+      </nav>
+    </header>
+
+    <!-- SECCIÓN 01: FUNDAMENTOS DE LA LECTURA Y EL LENGUAJE -->
+    <section class="study-section" id="sec-fundamentos">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">Fundamentos · Lenguaje y proceso lector</span>
+        </div>
+      </div>
+
+      <h2>Leer exige percibir signos, interpretar sentidos y asumir una postura crítica</h2>
+
+      <div class="two-col-split">
+        <div>
+          <p>Desde hace miles de años, las comunidades humanas han codificado su visión del mundo en signos compartidos, como muestran las pinturas rupestres de Altamira en España. El <strong>lenguaje</strong> no se limita a la palabra hablada y escrita: abarca también la mímica, los ademanes, los gestos y las herramientas que hacen comprensible un mensaje, como los signos de puntuación, las señales, las indicaciones y los símbolos.</p>
+          <p>Para elaborar un texto y comprender a través de él otras visiones del mundo, es indispensable conocer los elementos de la lengua —representación del habla de los pueblos e individuos de una comunidad—: su <strong>estructura, vocabulario y gramática</strong>.</p>
+        </div>
+        <aside class="aside-box">
+          <span class="tag-chip">Definición clave</span>
+          <h3 style="margin-top: var(--space-sm);">La lectura como proceso</h3>
+          <p style="margin-top: var(--space-xs);">La lectura es un proceso mediante el cual el ser humano <strong>percibe, interpreta y comprende</strong> signos gráfico-verbales, asumiendo una <strong>actitud crítica</strong> ante lo que lee.</p>
+        </aside>
+      </div>
+
+      <!-- Diagrama interactivo de las 4 acciones -->
+      <div class="figure-card">
+        <div class="exercise-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="dossier-meta">Esquema interactivo</span>
+            <h3>Las cuatro acciones simultáneas y sucesivas de la lectura</h3>
+          </div>
+          <span class="dossier-meta">Haz clic en cada etapa</span>
+        </div>
+
+        <div class="action-tabs" role="tablist" aria-label="Acciones de la lectura">
+          <button type="button" class="action-tab-btn" role="tab" aria-selected="true" onclick="selectActionTab(0)" id="action-tab-0">
+            <span class="index-num">ETAPA 01</span>
+            <span class="action-tab-title">Percibir</span>
+            <span class="dossier-meta">Plano físico</span>
+          </button>
+          <button type="button" class="action-tab-btn" role="tab" aria-selected="false" onclick="selectActionTab(1)" id="action-tab-1">
+            <span class="index-num">ETAPA 02</span>
+            <span class="action-tab-title">Interpretar</span>
+            <span class="dossier-meta">Plano mental</span>
+          </button>
+          <button type="button" class="action-tab-btn" role="tab" aria-selected="false" onclick="selectActionTab(2)" id="action-tab-2">
+            <span class="index-num">ETAPA 03</span>
+            <span class="action-tab-title">Comprender</span>
+            <span class="dossier-meta">Plano asociativo</span>
+          </button>
+          <button type="button" class="action-tab-btn" role="tab" aria-selected="false" onclick="selectActionTab(3)" id="action-tab-3">
+            <span class="index-num">ETAPA 04</span>
+            <span class="action-tab-title">Criticar</span>
+            <span class="dossier-meta">Plano actitudinal</span>
+          </button>
+        </div>
+
+        <div class="action-detail-panel" id="action-detail-panel" role="tabpanel">
+          <h4 id="action-detail-title">Percibir: el primer contacto sensorial con el signo</h4>
+          <p id="action-detail-desc" style="margin-top: var(--space-xs);">Es una etapa física en la que se utiliza el sentido de la vista (al recorrer las líneas impresas o digitales) o el tacto (por ejemplo, en el sistema Braille) para captar los signos gráfico-verbales.</p>
+          <p id="action-detail-example" class="dossier-meta" style="text-transform: none; margin-top: var(--space-xs);">Ejemplo: distinguir tipografías, trazos, signos de puntuación y distribución de párrafos en la página.</p>
+        </div>
+      </div>
+
+      <!-- Los tres encuentros -->
+      <div>
+        <h3 style="margin-bottom: var(--space-sm);">Los tres encuentros entre el texto y el lector</h3>
+        <div class="encounters-grid">
+          <div class="encounter-card">
+            <span class="index-num">ENCUENTRO 01 · ANTES DE LEER</span>
+            <h4>Hipótesis de lectura</h4>
+            <p>Suposición o idea tentativa sobre de qué trata el texto. Nace de lo que conoces del autor, la obra, la editorial, su portada o la sección de la biblioteca o librería donde está ubicado.</p>
+          </div>
+          <div class="encounter-card">
+            <span class="index-num">ENCUENTRO 02 · PRIMER ACERCAMIENTO</span>
+            <h4>Lectura exploratoria</h4>
+            <p>Define si el texto responde a lo que buscas. Identifica la estructura y el contenido general apoyándose en señalizaciones (negritas, cursivas, colores, cuadros de texto e iconos).</p>
+          </div>
+          <div class="encounter-card">
+            <span class="index-num">ENCUENTRO 03 · PROFUNDIZACIÓN</span>
+            <h4>Lectura analítica</h4>
+            <p>Permite comprender e interpretar el texto a fondo al identificar las ideas principales, las ideas secundarias y los datos o evidencias que las fundamentan.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- EJERCICIO 1 -->
+      <div class="exercise-card card-wrapper" id="ex1-card">
+        <div class="exercise-header">
+          <div>
+            <span class="dossier-pill">Práctica 01</span>
+            <h3 style="margin-top: var(--space-xs);">Distingue las cuatro acciones del proceso lector</h3>
+          </div>
+          <span class="status-badge" id="ex1-status">Pendiente</span>
+        </div>
+        <p>Asocia cada situación concreta de lectura con la acción que predomina en ella: <strong>Percibir</strong>, <strong>Interpretar</strong>, <strong>Comprender</strong> o <strong>Criticar</strong>.</p>
+
+        <div class="classify-list" id="ex1-rows"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="checkExercise1()">Comprobar respuestas</button>
+          <button type="button" class="btn btn-secondary" onclick="resetExercise1()">Limpiar selección</button>
+        </div>
+        <div class="feedback-box" id="ex1-feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 02: HIPÓTESIS DE LECTURA Y LECTURA EXPLORATORIA -->
+    <section class="study-section" id="sec-exploratoria">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">Etapa inicial · Hipótesis e indicios superficiales</span>
+        </div>
+      </div>
+
+      <h2>La lectura exploratoria convierte las pistas visuales y tipográficas en conocimiento previo</h2>
+
+      <p>La <strong>lectura exploratoria</strong> es el primer acercamiento sistemático a un texto. En ella observas la distribución de la escritura (párrafos o columnas) y la forma de presentación (prosa, verso o diálogo), identificas el tipo de texto (narrativo, argumentativo o expositivo) y reconoces seis señalizaciones clave que guían la interpretación antes de leer cada renglón:</p>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="index-num">INDICIO 01</span>
+          <h4>Tipografía</h4>
+          <p><strong>Negritas</strong>, <em>cursivas</em> y subrayados permiten diferenciar títulos de subtítulos, resaltar palabras clave o señalar citas.</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">INDICIO 02</span>
+          <h4>Colores</h4>
+          <p>Identifican visualmente instrucciones, ejemplos, advertencias o bloques de información relevante dentro de la página.</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">INDICIO 03</span>
+          <h4>Mayúsculas</h4>
+          <p>Señalan nombres propios, instituciones, siglas de organismos, premios o títulos oficiales.</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">INDICIO 04</span>
+          <h4>Guiones</h4>
+          <p>Introducen diálogos o intervenciones directas emitidas por una persona o personaje específico.</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">INDICIO 05</span>
+          <h4>Paréntesis</h4>
+          <p>Acotan información complementaria como fechas, cifras, equivalencias o aclaraciones sin romper la oración principal.</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">INDICIO 06</span>
+          <h4>Imágenes y esquemas</h4>
+          <p>Refuerzan, ilustran o ejemplifican la información verbal para acelerar la comprensión global del tema.</p>
+        </div>
+      </div>
+
+      <!-- EJERCICIO 2A: HIPÓTESIS DE LECTURA -->
+      <div class="exercise-card card-wrapper" id="ex2a-card">
+        <div class="exercise-header">
+          <div>
+            <span class="dossier-pill">Práctica 02A</span>
+            <h3 style="margin-top: var(--space-xs);">Formula una hipótesis de lectura a partir de la portada y ubicación</h3>
+          </div>
+          <span class="status-badge" id="ex2a-status">Pendiente</span>
+        </div>
+
+        <p>Observa los elementos externos de esta obra antes de abrirla. A partir de su título, autora, editorial y sección de la biblioteca, elige la hipótesis de lectura más fundamentada.</p>
+
+        <div class="hypothesis-grid">
+          <div class="book-mockup" aria-label="Portada de libro de ejemplo">
+            <span class="book-section-tag">Sección: Sociología ambiental</span>
+            <div class="book-title-mock">Cuencas en disputa: sequía, gestión comunitaria y política hídrica</div>
+            <p style="font-size: 0.9rem; color: var(--on-secondary); margin: 0;">Estudio interdisciplinario sobre el acceso al agua en municipios del norte (2018–2024).</p>
+            <div class="book-meta-mock">
+              Autora: Dra. Elena Valdés (investigadora en ciencias sociales)<br>
+              Editorial: Fondo de Estudios Urbanos y Territoriales
+            </div>
+          </div>
+
+          <div class="choice-list" id="ex2a-choices" role="radiogroup" aria-label="Opciones de hipótesis de lectura"></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="checkExercise2A()">Evaluar hipótesis</button>
+        </div>
+        <div class="feedback-box" id="ex2a-feedback" aria-live="polite"></div>
+      </div>
+
+      <!-- EJERCICIO 2B: RASTREO DE INDICIOS EN TEXTO REAL -->
+      <div class="exercise-card card-wrapper" id="ex2b-card">
+        <div class="exercise-header">
+          <div>
+            <span class="dossier-pill">Práctica 02B</span>
+            <h3 style="margin-top: var(--space-xs);">Laboratorio de lectura exploratoria: localiza los indicios en el texto</h3>
+          </div>
+          <span class="status-badge" id="ex2b-status">0 / 6 indicios</span>
+        </div>
+
+        <p>1. Selecciona primero qué tipo de indicio quieres rastrear. 2. Haz clic directamente sobre el fragmento subrayado del texto que corresponda a ese indicio. Observa también su distribución en párrafos y formato en prosa con intervención dialogada.</p>
+
+        <div class="clues-palette" role="group" aria-label="Herramientas de indicios tipográficos">
+          <button type="button" class="tool-chip" data-clue="tipografia" aria-pressed="true" onclick="selectClueTool('tipografia')">Tipografía (negrita / cursiva)</button>
+          <button type="button" class="tool-chip" data-clue="mayusculas" aria-pressed="false" onclick="selectClueTool('mayusculas')">Mayúsculas (institución)</button>
+          <button type="button" class="tool-chip" data-clue="parentesis" aria-pressed="false" onclick="selectClueTool('parentesis')">Paréntesis (datos / fechas)</button>
+          <button type="button" class="tool-chip" data-clue="guiones" aria-pressed="false" onclick="selectClueTool('guiones')">Guiones (voz o diálogo)</button>
+        </div>
+
+        <article class="sample-passage" aria-label="Texto de ejemplo para lectura exploratoria">
+          <div class="sample-passage-meta">
+            <span>Texto expositivo-periodístico</span>
+            <span>Presentación: prosa con testimonio</span>
+            <span>Tema: gestión hídrica</span>
+          </div>
+          <p>
+            <button type="button" class="clue-target" data-id="c1" data-type="tipografia" onclick="inspectClue(this)"><strong>La escasez prolongada de agua</strong></button>
+            en tres municipios rurales obligó a replantear los acuerdos de distribución local
+            <button type="button" class="clue-target" data-id="c2" data-type="parentesis" onclick="inspectClue(this)">(entre mayo de 2019 y octubre de 2023)</button>.
+            Según el informe técnico publicado por la
+            <button type="button" class="clue-target" data-id="c3" data-type="mayusculas" onclick="inspectClue(this)">COMISIÓN REGIONAL DEL AGUA</button>,
+            el concepto de
+            <button type="button" class="clue-target" data-id="c4" data-type="tipografia" onclick="inspectClue(this)"><em>gobernanza comunitaria</em></button>
+            explica cómo los comités vecinales priorizaron el consumo doméstico frente al uso industrial.
+          </p>
+          <p>
+            Durante la asamblea de noviembre, uno de los delegados agrícolas resumió el conflicto ante los reporteros locales:
+            <button type="button" class="clue-target" data-id="c5" data-type="guiones" onclick="inspectClue(this)">—No pedimos privilegios, sino reglas transparentes para medir cada pozo—</button>.
+            El documento oficial añade que la reserva subterránea cayó un 18 % en cuatro años
+            <button type="button" class="clue-target" data-id="c6" data-type="parentesis" onclick="inspectClue(this)">(equivalente a 14 millones de metros cúbicos anuales)</button>.
+          </p>
+        </article>
+
+        <div class="feedback-box visible" id="ex2b-feedback" aria-live="polite">
+          Selecciona un indicio arriba y haz clic en los fragmentos resaltados del texto para comprobar su función exploratoria.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: LECTURA ANALÍTICA E IDENTIFICACIÓN DE IDEAS -->
+    <section class="study-section" id="sec-analitica">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">Profundización · Lectura de búsqueda y comprensión</span>
+        </div>
+      </div>
+
+      <h2>La lectura analítica desarma la arquitectura del texto para construir conocimiento nuevo</h2>
+
+      <div class="two-col-split">
+        <div>
+          <p>Más detallada que la fase exploratoria, la <strong>lectura analítica</strong> busca conocer e interpretar el contenido para comprenderlo cabalmente. También recibe el nombre de <strong>lectura de búsqueda</strong> —porque el lector avanza y retrocede en el texto para verificar relaciones— y <strong>lectura de comprensión</strong>, pues alcanza un nivel mental superior para descubrir el conocimiento que aporta la obra.</p>
+          <p>Al terminar la lectura analítica, el lector identifica la idea principal, la interpreta, realiza un análisis crítico de la información y valora la <strong>claridad y coherencia</strong> entre los distintos elementos del texto.</p>
+        </div>
+        <aside class="aside-box">
+          <span class="tag-chip">Cinco elementos por identificar</span>
+          <ul style="margin: var(--space-sm) 0 0 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li>El <strong>desarrollo del tema</strong> a lo largo de los párrafos.</li>
+            <li>La <strong>organización textual</strong> (introducción, argumento, cierre).</li>
+            <li>Las <strong>ideas principales y secundarias</strong>.</li>
+            <li>Los <strong>datos o estadísticas</strong> que respaldan cada afirmación.</li>
+            <li>Las <strong>conclusiones</strong> que se desprenden de la evidencia.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Tabla comparativa -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>Lectura exploratoria</th>
+              <th>Lectura analítica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Momento del proceso</strong></td>
+              <td>Segundo encuentro (primer acercamiento al contenido).</td>
+              <td>Tercer encuentro (profundización tras decidir que el texto es útil).</td>
+            </tr>
+            <tr>
+              <td><strong>Forma de recorrido</strong></td>
+              <td>Recorrido rápido y panorámico; verifica o descarta la hipótesis inicial.</td>
+              <td>Avance y retroceso continuo (lectura de búsqueda y comprensión).</td>
+            </tr>
+            <tr>
+              <td><strong>Elementos clave</strong></td>
+              <td>Distribución, formato, tipo de texto y señalizaciones (tipografía, color, paréntesis, guiones).</td>
+              <td>Desarrollo temático, organización, ideas principales y secundarias, datos/estadísticas y conclusiones.</td>
+            </tr>
+            <tr>
+              <td><strong>Resultado</strong></td>
+              <td>Conocimiento general del tema y confirmación de pertinencia.</td>
+              <td>Análisis crítico, valoración de coherencia y construcción de nuevo conocimiento.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- EJERCICIO 3: SUBRAYADOR ANALÍTICO -->
+      <div class="exercise-card card-wrapper" id="ex3-card">
+        <div class="exercise-header">
+          <div>
+            <span class="dossier-pill">Práctica 03</span>
+            <h3 style="margin-top: var(--space-xs);">Subrayador analítico: distingue ideas principales, secundarias, datos y conclusión</h3>
+          </div>
+          <span class="status-badge" id="ex3-status">Pendiente</span>
+        </div>
+
+        <p>Lee el siguiente texto expositivo-científico. Elige una categoría de análisis en la paleta y haz clic en cada oración interactiva del texto para asignarle su función estructural. Después evalúa tu análisis.</p>
+
+        <div class="clues-palette" role="group" aria-label="Categorías de análisis textual">
+          <button type="button" class="tool-chip" data-tool="principal" aria-pressed="true" onclick="selectAnalyticTool('principal')">Idea principal</button>
+          <button type="button" class="tool-chip" data-tool="secundaria" aria-pressed="false" onclick="selectAnalyticTool('secundaria')">Idea secundaria / ejemplo</button>
+          <button type="button" class="tool-chip" data-tool="dato" aria-pressed="false" onclick="selectAnalyticTool('dato')">Dato o estadística de respaldo</button>
+          <button type="button" class="tool-chip" data-tool="conclusion" aria-pressed="false" onclick="selectAnalyticTool('conclusion')">Conclusión</button>
+        </div>
+
+        <article class="sample-passage" aria-label="Texto de ejemplo sobre islas de calor urbanas">
+          <div class="sample-passage-meta">
+            <span>Texto científico-social</span>
+            <span>Tema: islas de calor urbanas</span>
+            <span>Haz clic en cada oración para etiquetarla</span>
+          </div>
+          <p>
+            <button type="button" class="sentence-btn" data-sid="s1" onclick="assignSentenceRole(this)">La sustitución de vegetación por asfalto y concreto eleva significativamente la temperatura en las zonas céntricas de las ciudades, fenómeno conocido como isla de calor urbana.<span class="role-tag" id="tag-s1">Sin etiquetar</span></button>
+            <button type="button" class="sentence-btn" data-sid="s2" onclick="assignSentenceRole(this)">Mediciones satelitales realizadas entre 2020 y 2023 muestran que los barrios con menos del 10 % de cobertura arbórea registran hasta 4.2 °C más que los parques periurbanos cercanos.<span class="role-tag" id="tag-s2">Sin etiquetar</span></button>
+          </p>
+          <p>
+            <button type="button" class="sentence-btn" data-sid="s3" onclick="assignSentenceRole(this)">Este calentamiento afecta sobre todo a viviendas de techos bajos y reduce las horas seguras de descanso nocturno en hogares sin climatización mecánica.<span class="role-tag" id="tag-s3">Sin etiquetar</span></button>
+            <button type="button" class="sentence-btn" data-sid="s4" onclick="assignSentenceRole(this)">Por ello, ampliar corredores de arbolado nativo y pavimentos permeables constituye una medida prioritaria de salud pública y equidad urbana, no solo una acción estética.<span class="role-tag" id="tag-s4">Sin etiquetar</span></button>
+          </p>
+        </article>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="checkExercise3()">Evaluar análisis</button>
+          <button type="button" class="btn btn-secondary" onclick="resetExercise3()">Limpiar etiquetas</button>
+        </div>
+        <div class="feedback-box" id="ex3-feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: DEL TEXTO AL CONTEXTO SOCIOHISTÓRICO Y CULTURAL -->
+    <section class="study-section" id="sec-contexto">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">Dimensión social · Contexto sociohistórico y cultural</span>
+        </div>
+      </div>
+
+      <h2>Comprender un texto exige reconstruir las condiciones sociales, históricas y discursivas en que nació</h2>
+
+      <p>Desde la sociolingüística, la etnografía del habla y la psicología social, el <strong>contexto</strong> es la circunstancia social que rodea y se expresa en los textos. Todo documento contiene referencias de la realidad de la que formamos parte. Cuando analizamos textos periodísticos o científicos de corte social —en especial aquellos que estudian fenómenos naturales desde una perspectiva interdisciplinar—, cruzar la dimensión discursiva con indicadores sociohistóricos revela la <strong>intención del texto</strong>, las condiciones en que se produjo y los discursos vigentes entre gobierno y sociedad.</p>
+
+      <!-- Explorador interactivo de categorías e indicadores -->
+      <div class="figure-card">
+        <div class="exercise-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="dossier-meta">Mapa de categorías e indicadores</span>
+            <h3>Dos lentes complementarios para analizar el contexto</h3>
+          </div>
+          <div class="context-filter-bar" role="group" aria-label="Filtrar categorías de contexto">
+            <button type="button" class="tool-chip" data-ctx-filter="discurso" aria-pressed="true" onclick="filterContextCards('discurso')">9 categorías sociales del habla</button>
+            <button type="button" class="tool-chip" data-ctx-filter="socio" aria-pressed="false" onclick="filterContextCards('socio')">7 indicadores sociohistóricos</button>
+          </div>
+        </div>
+        <div class="context-cards-grid" id="context-cards-container"></div>
+      </div>
+
+      <!-- EJERCICIO 4: ANÁLISIS CONTEXTUAL DE UNA CRÓNICA -->
+      <div class="exercise-card card-wrapper" id="ex4-card">
+        <div class="exercise-header">
+          <div>
+            <span class="dossier-pill">Práctica 04</span>
+            <h3 style="margin-top: var(--space-xs);">Caso práctico: analiza el contexto sociohistórico de una crónica periodística</h3>
+          </div>
+          <span class="status-badge" id="ex4-status">Pendiente</span>
+        </div>
+
+        <p>Lee este fragmento periodístico sobre un fenómeno hidrometeorológico en una ciudad industrial y responde las preguntas de análisis contextual relacionando el texto con sus indicadores.</p>
+
+        <article class="sample-passage" aria-label="Crónica periodística de ejemplo">
+          <div class="sample-passage-meta">
+            <span>Diario independiente El Observador Local · 14 de septiembre de 2024</span>
+            <span>Por Lucía Méndez (periodista premiada en investigación municipal)</span>
+          </div>
+          <p>
+            Tras la tormenta atípica del martes, cuatro colonias obreras de San Mateo quedaron bajo el agua por sexta vez en cinco años. Aunque el gobierno municipal del partido gobernante atribuyó el desastre únicamente a la lluvia extraordinaria, la Coordinadora Ciudadana por el Drenaje Seguro presentó auditorías vecinales que señalan sobrecostos y desvío de materiales en las obras pluviales licitadas en 2022.
+          </p>
+          <p>
+            Mientras las dos televisoras dominantes de la entidad reprodujeron sin contrastar el comunicado oficial que pide «paciencia ciudadana», comerciantes afectados y jóvenes desempleados de la zona textil organizaron cuadrillas solidarias de limpieza y exigieron cabildo abierto para revisar los contratos públicos.
+          </p>
+        </article>
+
+        <div class="classify-list" id="ex4-questions"></div>
+
+        <div class="field-group" style="margin-top: var(--space-sm);">
+          <label class="field-label" for="ex4-synthesis">Tu valoración crítica (opcional pero guardada en tu guía): ¿Cuál es la intención de la autora y qué relación refleja entre gobierno y ciudadanía?</label>
+          <textarea id="ex4-synthesis" class="styled-textarea" oninput="saveSynthesisNote(this.value)" placeholder="Ejemplo: La autora contrasta el discurso oficial centrado en el fenómeno natural con evidencia de corrupción y organización vecinal..."></textarea>
+        </div>
+
+        <div class="check-list" aria-label="Criterios de autoevaluación de tu síntesis">
+          <span class="field-label">Lista de verificación de coherencia crítica:</span>
+          <label class="check-label"><input type="checkbox" id="chk-1" onchange="toggleChecklist()"> Identifiqué la postura crítica de la autora frente al comunicado oficial.</label>
+          <label class="check-label"><input type="checkbox" id="chk-2" onchange="toggleChecklist()"> Relacioné el fenómeno natural (tormenta) con factores económicos y presunta corrupción.</label>
+          <label class="check-label"><input type="checkbox" id="chk-3" onchange="toggleChecklist()"> Distinguí el papel distinto entre medios hegemónicos y medios alternativos/locales.</label>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="checkExercise4()">Comprobar análisis contextual</button>
+          <button type="button" class="btn btn-secondary" onclick="resetExercise4()">Limpiar respuestas</button>
+        </div>
+        <div class="feedback-box" id="ex4-feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: DESAFÍO INTEGRADOR Y FUENTES -->
+    <section class="study-section" id="sec-integrador">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">Síntesis · Evaluación integradora</span>
+        </div>
+      </div>
+
+      <h2>Integra la hipótesis, la exploración, el análisis y el contexto en cuatro decisiones clave</h2>
+
+      <div class="exercise-card card-wrapper" id="ex5-card">
+        <div class="exercise-header">
+          <div>
+            <span class="dossier-pill">Práctica 05 · Reto final</span>
+            <h3 style="margin-top: var(--space-xs);">Comprobación global de lectura exploratoria y analítica</h3>
+          </div>
+          <span class="status-badge" id="ex5-status">Pendiente</span>
+        </div>
+
+        <div class="classify-list" id="ex5-questions"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="checkExercise5()">Evaluar reto final</button>
+          <button type="button" class="btn btn-secondary" onclick="resetExercise5()">Reintentar reto</button>
+        </div>
+        <div class="feedback-box" id="ex5-feedback" aria-live="polite"></div>
+
+        <div class="score-grid" id="summary-score-grid" style="margin-top: var(--space-sm);">
+          <div class="score-tile">
+            <span class="dossier-meta">Proceso e hipótesis</span>
+            <div class="score-tile-val" id="tile-exp">0 / 2</div>
+          </div>
+          <div class="score-tile">
+            <span class="dossier-meta">Indicios exploratorios</span>
+            <div class="score-tile-val" id="tile-ind">0 / 6</div>
+          </div>
+          <div class="score-tile">
+            <span class="dossier-meta">Lectura analítica</span>
+            <div class="score-tile-val" id="tile-ana">0 / 4</div>
+          </div>
+          <div class="score-tile">
+            <span class="dossier-meta">Contexto y síntesis</span>
+            <div class="score-tile-val" id="tile-ctx">0 / 8</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fuentes de consulta en texto plano -->
+      <footer class="aside-box" aria-label="Fuentes de consulta">
+        <span class="dossier-meta">Fuentes de consulta</span>
+        <ul style="margin: var(--space-sm) 0 0 0; padding-left: 1.25rem; font-size: 0.9rem; color: var(--on-surface-variant); display: flex; flex-direction: column; gap: var(--space-xs);">
+          <li>Lizet Adriana, «Proceso de la lectura», Coordinación Sectorial de Desarrollo Académico, octubre de 2017.</li>
+          <li>Universidad Nacional Autónoma de México, «Taller de lectura, redacción e iniciación a la investigación documental 1. Unidad 3», Portal Académico CCH, México, 2017.</li>
+          <li>Materiales de estudio del Módulo 4 (Textos y visiones del mundo): <em>La lectura</em>, <em>Conozcamos el lenguaje</em>, <em>Del texto al contexto</em> y <em>Contexto sociohistórico y cultural</em>.</li>
+        </ul>
+      </footer>
+    </section>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const ACTION_DETAILS = [
+      {
+        title: `Percibir: el primer contacto sensorial con el signo`,
+        desc: `Es una etapa física en la que se utiliza el sentido de la vista (al recorrer las líneas impresas o en pantalla) o el tacto (en el sistema Braille) para captar los signos gráfico-verbales.`,
+        example: `Ejemplo: distinguir tipografías, trazos, signos de puntuación y distribución de párrafos en la página.`
+      },
+      {
+        title: `Interpretar: otorgar significado a los signos`,
+        desc: `Es un proceso mental mediante el cual se les asigna un sentido a las palabras, símbolos y estructuras lingüísticas percibidas.`,
+        example: `Ejemplo: reconocer qué significa la expresión "gobernanza comunitaria" o qué indica un paréntesis con fechas.`
+      },
+      {
+        title: `Comprender: conectar el texto con lo que ya sabes`,
+        desc: `Es un proceso mental superior en el que se asocian ideas nuevas y se establecen conexiones con los aprendizajes y experiencias previas del lector.`,
+        example: `Ejemplo: relacionar los datos de sequía de un reportaje con la geografía agrícola que ya conocías.`
+      },
+      {
+        title: `Criticar: tomar posición y construir aprendizaje`,
+        desc: `Es una etapa actitudinal en la que el lector evalúa la claridad, coherencia y validez de los argumentos, toma una postura e incorpora a su aprendizaje lo que considera aprovechable.`,
+        example: `Ejemplo: detectar si un comunicado oficial omite causas económicas y contrastarlo con auditorías ciudadanas.`
+      }
+    ];
+
+    const EX1_ITEMS = [
+      {
+        id: `q1`,
+        prompt: `Sofía recorre con la mirada una página doble para detectar los subtítulos en negrita y las columnas antes de comenzar a leer.`,
+        answer: `percibir`,
+        explanation: `Percibir es la etapa física mediante la vista (o el tacto) para captar los signos gráfico-verbales.`
+      },
+      {
+        id: `q2`,
+        prompt: `Al leer la sigla «CONAGUA» y las comillas en una cita textual, Marcos descifra que se trata de una institución y de palabras ajenas al autor.`,
+        answer: `interpretar`,
+        explanation: `Interpretar es el proceso mental en el que otorgamos sentido a los signos gráficos y lingüísticos.`
+      },
+      {
+        id: `q3`,
+        prompt: `Lucía vincula el concepto de «isla de calor» del artículo con su experiencia al caminar por una avenida sin árboles al mediodía.`,
+        answer: `comprender`,
+        explanation: `Comprender implica asociar ideas y conectar lo leído con aprendizajes y experiencias previas.`
+      },
+      {
+        id: `q4`,
+        prompt: `Tras revisar las estadísticas, Diego concluye que el argumento del editorial es sólido y decide aplicar esas medidas en su proyecto escolar.`,
+        answer: `criticar`,
+        explanation: `Criticar es la etapa actitudinal en la que el lector toma una postura e incorpora lo aprovechable a su aprendizaje.`
+      }
+    ];
+
+    const EX2A_OPTIONS = [
+      {
+        id: `a`,
+        letter: `A`,
+        text: `Será una novela de ficción histórica centrada en las aventuras de un viajero durante el siglo XIX.`,
+        correct: false,
+        feedback: `Incorrecto. La sección «Sociología ambiental», el subtítulo con periodo reciente (2018–2024) y la autoría académica apuntan a investigación social, no a ficción histórica.`
+      },
+      {
+        id: `b`,
+        letter: `B`,
+        text: `Será un texto expositivo-analítico de ciencias sociales sobre conflictos recientes por el agua entre comunidades y autoridades.`,
+        correct: true,
+        feedback: `Correcto. La sección de biblioteca (Sociología ambiental), la editorial especializada, el perfil de investigadora de la autora y el subtítulo temporal (2018–2024) respaldan esta hipótesis de lectura.`
+      },
+      {
+        id: `c`,
+        letter: `C`,
+        text: `Será un manual técnico de plomería doméstica con instrucciones paso a paso para reparar tuberías.`,
+        correct: false,
+        feedback: `Incorrecto. Términos como «política hídrica», «gestión comunitaria» y «estudio interdisciplinario» indican un enfoque sociopolítico y territorial, no un manual de reparaciones.`
+      }
+    ];
+
+    const CLUE_FEEDBACK = {
+      c1: {
+        expected: `tipografia`,
+        msg: `Exacto: las negritas destacan el concepto central o tema de arranque para orientar la lectura exploratoria.`
+      },
+      c2: {
+        expected: `parentesis`,
+        msg: `Exacto: los paréntesis acotan información temporal complementaria (2019–2023) sin interrumpir la oración principal.`
+      },
+      c3: {
+        expected: `mayusculas`,
+        msg: `Exacto: el uso de mayúsculas identifica claramente una institución u organismo oficial en el texto.`
+      },
+      c4: {
+        expected: `tipografia`,
+        msg: `Exacto: las cursivas resaltan un término técnico o palabra clave que merece atención especial.`
+      },
+      c5: {
+        expected: `guiones`,
+        msg: `Exacto: los guiones largos introducen una frase directa emitida por una persona específica durante la asamblea.`
+      },
+      c6: {
+        expected: `parentesis`,
+        msg: `Exacto: los paréntesis introducen un dato cuantitativo equivalente para precisar la cifra previa.`
+      }
+    };
+
+    const EX3_ANSWERS = {
+      s1: {
+        expected: `principal`,
+        label: `Idea principal`,
+        reason: `Define la tesis o idea central que explica qué es y qué causa la isla de calor urbana.`
+      },
+      s2: {
+        expected: `dato`,
+        label: `Dato o estadística de respaldo`,
+        reason: `Aporta cifras concretas (2020–2023, <10 % cobertura, +4.2 °C) que fundamentan la afirmación inicial.`
+      },
+      s3: {
+        expected: `secundaria`,
+        label: `Idea secundaria / ejemplo`,
+        reason: `Desarrolla una consecuencia específica (viviendas de techos bajos y descanso nocturno) derivada de la idea principal.`
+      },
+      s4: {
+        expected: `conclusion`,
+        label: `Conclusión`,
+        reason: `Cierra el texto sintetizando una propuesta de cierre («Por ello…») basada en la evidencia expuesta.`
+      }
+    };
+
+    const CONTEXT_DATA = {
+      discurso: [
+        { title: `Campo o escena`, desc: `Visualiza el momento, el lugar, los personajes de ese tiempo histórico y el público destinatario al que se dirige el texto.` },
+        { title: `Funciones intrapersonales`, desc: `Refleja la identidad personal, las opiniones propias, los propósitos, metas y finalidades de quien emite el discurso.` },
+        { title: `Situaciones concretas de habla`, desc: `Define los roles comunicativos inmediatos dentro del acto textual: autor, lector, emisor y receptor.` },
+        { title: `Roles institucionales y emotivos`, desc: `Identifica posiciones como voceros, redactores, jefes, maestros o alumnos, además de la expresión de sentimientos y afectos.` },
+        { title: `Funciones interpersonales`, desc: `Muestra el tipo de relación que se teje entre los participantes, ya sea orientada a una tarea concreta o a la convivencia.` },
+        { title: `Funciones de grupo`, desc: `Está determinada por la pertenencia del autor o los actores a un grupo social, vecinal o profesional específico.` },
+        { title: `Funciones intergrupales`, desc: `Revela relaciones marcadas por el estatus o la posición social y económica entre grupos: poder, dominio o solidaridad.` },
+        { title: `Funciones culturales`, desc: `Expresa la base general común de una comunidad: consensos, costumbres y hábitos compartidos.` },
+        { title: `Conocimiento e ideología`, desc: `Abarca sistemas de creencias, valores, ideologías, implicaciones y presuposiciones que moldean las estrategias discursivas.` }
+      ],
+      socio: [
+        { title: `1. Gobierno y relación con el entorno`, desc: `Partido político en el poder, tipo de gobierno (democrático o autoritario), aceptación ciudadana, tiempo gobernando y trato con otros sectores.` },
+        { title: `2. Participación social de la ciudadanía`, desc: `Confianza en el gobierno, colaboración en problemas locales, voto, participación en decisiones, solidaridad con grupos vulnerables y asociaciones reconocidas.` },
+        { title: `3. Sectores económicos`, desc: `Niveles de desempleo, índice de pobreza, sectores productivos que generan empleo y crecimiento económico de la localidad o ciudad.` },
+        { title: `4. Niveles de corrupción`, desc: `Presencia de grupos vinculados a hechos ilícitos, ámbitos donde se manifiesta la corrupción y postura del gobierno y la sociedad frente a ella.` },
+        { title: `5. Medios de comunicación`, desc: `Peso de empresas hegemónicas o dominantes frente a medios alternativos, periodistas con mayor presencia y grado de credibilidad social.` },
+        { title: `6. Autor del texto`, desc: `Postura política respecto al suceso narrado, relación con el gobierno en turno y reconocimiento por su labor periodística o científica.` },
+        { title: `7. Discursos imperantes en la sociedad`, desc: `Representaciones sociales dominantes sobre cuál debe ser la función de la sociedad, la labor del gobierno y su relación mutua.` }
+      ]
+    };
+
+    const EX4_QUESTIONS = [
+      {
+        id: `c_q1`,
+        prompt: `1. La mención de «auditorías vecinales que señalan sobrecostos y desvío de materiales en las obras pluviales» corresponde directamente al indicador:`,
+        answer: `corrupcion`,
+        options: [
+          { value: ``, text: `Elige un indicador…` },
+          { value: `corrupcion`, text: `Niveles de corrupción` },
+          { value: `medios`, text: `Medios de comunicación y participación social` },
+          { value: `economia`, text: `Sectores económicos` }
+        ],
+        explanation: `Los sobrecostos y el desvío de materiales en contratos públicos muestran ámbitos donde se manifiesta la corrupción y la postura social frente a ella.`
+      },
+      {
+        id: `c_q2`,
+        prompt: `2. El contraste entre «las dos televisoras dominantes que reprodujeron el comunicado oficial» y «El Observador Local» ilustra el indicador:`,
+        answer: `medios`,
+        options: [
+          { value: ``, text: `Elige un indicador…` },
+          { value: `medios`, text: `Medios de comunicación (hegemónicos vs. alternativos)` },
+          { value: `gobierno`, text: `Tiempo en el poder del gobierno` },
+          { value: `corrupcion`, text: `Niveles de corrupción` }
+        ],
+        explanation: `Muestra la tensión entre empresas de comunicación hegemónicas alineadas al discurso oficial y un medio local alternativo.`
+      },
+      {
+        id: `c_q3`,
+        prompt: `3. Que «comerciantes afectados y jóvenes desempleados de la zona textil organizaron cuadrillas solidarias y exigieron cabildo abierto» refleja:`,
+        answer: `participacion`,
+        options: [
+          { value: ``, text: `Elige un indicador…` },
+          { value: `autor`, text: `Autor del texto` },
+          { value: `participacion`, text: `Participación social y solidaridad + sectores económicos` },
+          { value: `campo`, text: `Únicamente el clima atmosférico` }
+        ],
+        explanation: `Evidencia solidaridad vecinal, organización en problemas locales y exigencia de toma de decisiones políticas, junto con el contexto de desempleo textil.`
+      },
+      {
+        id: `c_q4`,
+        prompt: `4. Desde las categorías de «Del texto al contexto», el trato desigual entre el gobierno municipal que pide «paciencia» y las colonias obreras afectadas revela:`,
+        answer: `intergrupales`,
+        options: [
+          { value: ``, text: `Elige un indicador…` },
+          { value: `intergrupales`, text: `Funciones intergrupales (poder, dominio y solidaridad)` },
+          { value: `intrapersonales`, text: `Únicamente funciones intrapersonales` },
+          { value: `percibir`, text: `Etapa física de percepción` }
+        ],
+        explanation: `Las funciones intergrupales analizan relaciones determinadas por posición social o económica, como el ejercicio del poder frente a la solidaridad comunitaria.`
+      }
+    ];
+
+    const EX5_QUESTIONS = [
+      {
+        id: `f1`,
+        prompt: `1. Si necesitas localizar rápidamente una fecha específica dentro de un artículo largo, avanzando y retrocediendo entre párrafos, estás aplicando:`,
+        answer: `busqueda`,
+        options: [
+          { value: ``, text: `Selecciona una opción…` },
+          { value: `hipotesis`, text: `Hipótesis de lectura basada en portada` },
+          { value: `busqueda`, text: `Lectura analítica o lectura de búsqueda` },
+          { value: `percibir`, text: `Únicamente la etapa física de percibir` }
+        ],
+        explanation: `La lectura analítica también se denomina lectura de búsqueda porque el lector avanza y retrocede en el texto para localizar y verificar información.`
+      },
+      {
+        id: `f2`,
+        prompt: `2. ¿Qué señalización exploratoria emplea un autor para intercalar el año de publicación o una equivalencia numérica sin romper la frase principal?`,
+        answer: `parentesis`,
+        options: [
+          { value: ``, text: `Selecciona una opción…` },
+          { value: `guiones`, text: `Guiones de diálogo` },
+          { value: `mayusculas`, text: `Mayúsculas sostenidas` },
+          { value: `parentesis`, text: `Paréntesis de acotación` }
+        ],
+        explanation: `Los paréntesis acotan información complementaria como fechas o datos.`
+      },
+      {
+        id: `f3`,
+        prompt: `3. ¿Qué diferencia esencial distingue a la idea principal de los datos estadísticos dentro de la lectura analítica?`,
+        answer: `sustento`,
+        options: [
+          { value: ``, text: `Selecciona una opción…` },
+          { value: `sustento`, text: `La idea principal expresa el planteamiento central; los datos la respaldan y fundamentan` },
+          { value: `igual`, text: `Cumplen exactamente la misma función y pueden intercambiarse sin cambios` },
+          { value: `titulo`, text: `Los datos siempre aparecen únicamente en la portada del libro` }
+        ],
+        explanation: `Los datos o estadísticas sirven de respaldo a las ideas principales y secundarias para evaluar la coherencia del texto.`
+      },
+      {
+        id: `f4`,
+        prompt: `4. ¿Para qué tipo de textos está especialmente diseñada la batería de 7 indicadores del contexto sociohistórico y cultural?`,
+        answer: `interdisciplinar`,
+        options: [
+          { value: ``, text: `Selecciona una opción…` },
+          { value: `poesia`, text: `Exclusivamente para poemas líricos sin referencia social` },
+          { value: `interdisciplinar`, text: `Textos periodísticos o científicos de corte social sobre fenómenos naturales con enfoque interdisciplinar` },
+          { value: `recetas`, text: `Únicamente instructivos de uso de electrodomésticos` }
+        ],
+        explanation: `Tal como señala el marco teórico, estos indicadores se proponen para textos periodísticos o científicos de corte social que estudian fenómenos naturales desde una perspectiva interdisciplinar.`
+      }
+    ];
+
+    let appState = {
+      activeActionTab: 0,
+      ex1: { answers: {}, done: false, score: 0 },
+      ex2a: { selected: '', done: false, score: 0 },
+      ex2b: { activeTool: 'tipografia', foundIds: [], done: false },
+      ex3: { activeTool: 'principal', assigned: {}, done: false, score: 0 },
+      contextFilter: 'discurso',
+      ex4: { answers: {}, synthesis: '', checks: [false, false, false], done: false, score: 0 },
+      ex5: { answers: {}, done: false, score: 0 }
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Silently ignore transient storage errors */
+        }
+      }
+    }
+
+    function updateGlobalProgress() {
+      const ex1Done = appState.ex1.done ? 1 : 0;
+      const ex2Done = (appState.ex2a.done && appState.ex2b.done) ? 1 : 0;
+      const ex3Done = appState.ex3.done ? 1 : 0;
+      const ex4Done = appState.ex4.done ? 1 : 0;
+      const ex5Done = appState.ex5.done ? 1 : 0;
+      const completed = ex1Done + ex2Done + ex3Done + ex4Done + ex5Done;
+
+      const totalPoints =
+        (appState.ex1.score || 0) +
+        (appState.ex2a.score || 0) +
+        (appState.ex2b.foundIds ? appState.ex2b.foundIds.length : 0) +
+        (appState.ex3.score || 0) +
+        (appState.ex4.score || 0) +
+        (appState.ex5.score || 0);
+
+      const maxPoints = 4 + 1 + 6 + 4 + 4 + 4;
+
+      const countEl = document.getElementById('progress-count');
+      if (countEl) countEl.textContent = `${completed} / 5 prácticas`;
+
+      const scoreEl = document.getElementById('progress-score');
+      if (scoreEl) scoreEl.textContent = `${totalPoints} / ${maxPoints} aciertos acumulados`;
+
+      const fillEl = document.getElementById('progress-fill');
+      if (fillEl) fillEl.style.width = `${Math.round((completed / 5) * 100)}%`;
+
+      const wrapEl = document.getElementById('progress-bar-wrap');
+      if (wrapEl) wrapEl.setAttribute('aria-valuenow', String(completed));
+
+      const tileExp = document.getElementById('tile-exp');
+      if (tileExp) {
+        const p1 = appState.ex1.score === 4 ? 1 : 0;
+        const p2 = appState.ex2a.score || 0;
+        tileExp.textContent = `${p1 + p2} / 2`;
+      }
+      const tileInd = document.getElementById('tile-ind');
+      if (tileInd) tileInd.textContent = `${appState.ex2b.foundIds.length} / 6`;
+
+      const tileAna = document.getElementById('tile-ana');
+      if (tileAna) tileAna.textContent = `${appState.ex3.score || 0} / 4`;
+
+      const tileCtx = document.getElementById('tile-ctx');
+      if (tileCtx) tileCtx.textContent = `${(appState.ex4.score || 0) + (appState.ex5.score || 0)} / 8`;
+    }
+
+    function selectActionTab(idx) {
+      appState.activeActionTab = idx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`action-tab-${i}`);
+        if (btn) btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      }
+      const item = ACTION_DETAILS[idx];
+      const t = document.getElementById('action-detail-title');
+      const d = document.getElementById('action-detail-desc');
+      const e = document.getElementById('action-detail-example');
+      if (t && item) t.textContent = item.title;
+      if (d && item) d.textContent = item.desc;
+      if (e && item) e.textContent = item.example;
+      persistState();
+    }
+
+    function renderExercise1() {
+      const container = document.getElementById('ex1-rows');
+      if (!container) return;
+      container.innerHTML = EX1_ITEMS.map((item, idx) => {
+        const currentVal = appState.ex1.answers[item.id] || '';
+        return `
+          <div class="classify-row">
+            <div>
+              <span class="index-num">CASO 0${idx + 1}</span>
+              <p style="margin-top: var(--space-xs);">${escapeHtml(item.prompt)}</p>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ex1-sel-${item.id}">Acción lectora</label>
+              <select class="styled-select" id="ex1-sel-${item.id}" onchange="updateEx1Answer('${item.id}', this.value)">
+                <option value="" ${currentVal === '' ? 'selected' : ''}>Selecciona una acción…</option>
+                <option value="percibir" ${currentVal === 'percibir' ? 'selected' : ''}>Percibir (etapa física)</option>
+                <option value="interpretar" ${currentVal === 'interpretar' ? 'selected' : ''}>Interpretar (otorgar sentido)</option>
+                <option value="comprender" ${currentVal === 'comprender' ? 'selected' : ''}>Comprender (asociar con lo previo)</option>
+                <option value="criticar" ${currentVal === 'criticar' ? 'selected' : ''}>Criticar (tomar posición)</option>
+              </select>
+            </div>
+            <div class="row-feedback" id="ex1-fb-${item.id}"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateEx1Answer(id, val) {
+      appState.ex1.answers[id] = val;
+      persistState();
+    }
+
+    function checkExercise1(silent) {
+      let score = 0;
+      let missing = 0;
+      EX1_ITEMS.forEach((item) => {
+        const val = appState.ex1.answers[item.id] || '';
+        const fb = document.getElementById(`ex1-fb-${item.id}`);
+        if (!val) missing++;
+        if (fb) {
+          fb.className = 'row-feedback visible';
+          if (val === item.answer) {
+            score++;
+            fb.classList.add('ok');
+            fb.textContent = `Correcto. ${item.explanation}`;
+          } else {
+            fb.classList.add('bad');
+            fb.textContent = val ? `Revisa esta opción. ${item.explanation}` : `Elige una acción para comprobar este caso.`;
+          }
+        }
+      });
+
+      const box = document.getElementById('ex1-feedback');
+      const status = document.getElementById('ex1-status');
+      if (missing === EX1_ITEMS.length && !silent) {
+        if (box) {
+          box.className = 'feedback-box visible partial';
+          box.textContent = `Selecciona al menos una respuesta antes de comprobar.`;
+        }
+        return;
+      }
+
+      appState.ex1.score = score;
+      appState.ex1.done = score === EX1_ITEMS.length;
+      if (status) {
+        status.textContent = appState.ex1.done ? `Completado (4/4)` : `${score} / 4 aciertos`;
+        status.className = appState.ex1.done ? 'status-badge done' : 'status-badge';
+      }
+      if (box) {
+        box.className = `feedback-box visible ${score === 4 ? 'success' : 'partial'}`;
+        box.textContent = score === 4
+          ? `Excelente dominio de las cuatro acciones: distingues con claridad el plano físico (percibir), los planos mentales (interpretar y comprender) y el plano actitudinal (criticar).`
+          : `Obtuviste ${score} de 4 aciertos. Revisa las explicaciones en cada caso y vuelve a intentarlo.`;
+      }
+      updateGlobalProgress();
+      if (!silent) persistState();
+    }
+
+    function resetExercise1() {
+      appState.ex1 = { answers: {}, done: false, score: 0 };
+      renderExercise1();
+      const box = document.getElementById('ex1-feedback');
+      if (box) { box.className = 'feedback-box'; box.textContent = ''; }
+      const status = document.getElementById('ex1-status');
+      if (status) { status.textContent = 'Pendiente'; status.className = 'status-badge'; }
+      updateGlobalProgress();
+      persistState();
+    }
+
+    function renderExercise2A() {
+      const container = document.getElementById('ex2a-choices');
+      if (!container) return;
+      container.innerHTML = EX2A_OPTIONS.map((opt) => {
+        const pressed = appState.ex2a.selected === opt.id ? 'true' : 'false';
+        return `
+          <button type="button" class="choice-btn" id="ex2a-opt-${opt.id}" aria-pressed="${pressed}" onclick="selectEx2A('${opt.id}')">
+            <span class="choice-letter">${opt.letter}</span>
+            <span>${escapeHtml(opt.text)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectEx2A(optId) {
+      appState.ex2a.selected = optId;
+      EX2A_OPTIONS.forEach((opt) => {
+        const btn = document.getElementById(`ex2a-opt-${opt.id}`);
+        if (btn) {
+          btn.setAttribute('aria-pressed', opt.id === optId ? 'true' : 'false');
+          btn.classList.remove('is-correct', 'is-wrong');
+        }
+      });
+      persistState();
+    }
+
+    function checkExercise2A(silent) {
+      const sel = appState.ex2a.selected;
+      const box = document.getElementById('ex2a-feedback');
+      const status = document.getElementById('ex2a-status');
+      if (!sel) {
+        if (box && !silent) {
+          box.className = 'feedback-box visible partial';
+          box.textContent = `Selecciona una de las tres hipótesis (A, B o C) para evaluarla.`;
+        }
+        return;
+      }
+      const chosen = EX2A_OPTIONS.find((o) => o.id === sel);
+      if (!chosen) return;
+
+      EX2A_OPTIONS.forEach((opt) => {
+        const btn = document.getElementById(`ex2a-opt-${opt.id}`);
+        if (btn) {
+          btn.classList.remove('is-correct', 'is-wrong');
+          if (opt.id === sel) {
+            btn.classList.add(opt.correct ? 'is-correct' : 'is-wrong');
+          }
+        }
+      });
+
+      appState.ex2a.score = chosen.correct ? 1 : 0;
+      appState.ex2a.done = chosen.correct;
+      if (status) {
+        status.textContent = chosen.correct ? `Completado` : `Revisar`;
+        status.className = chosen.correct ? 'status-badge done' : 'status-badge';
+      }
+      if (box) {
+        box.className = `feedback-box visible ${chosen.correct ? 'success' : 'error'}`;
+        box.textContent = chosen.feedback;
+      }
+      updateGlobalProgress();
+      if (!silent) persistState();
+    }
+
+    function selectClueTool(tool) {
+      appState.ex2b.activeTool = tool;
+      const buttons = document.querySelectorAll('#ex2b-card .tool-chip');
+      buttons.forEach((b) => {
+        b.setAttribute('aria-pressed', b.getAttribute('data-clue') === tool ? 'true' : 'false');
+      });
+      persistState();
+    }
+
+    function inspectClue(btn) {
+      if (!btn) return;
+      const id = btn.getAttribute('data-id');
+      const info = CLUE_FEEDBACK[id];
+      const box = document.getElementById('ex2b-feedback');
+      if (!info || !box) return;
+
+      const active = appState.ex2b.activeTool;
+      if (active === info.expected) {
+        btn.classList.remove('wrong-flash');
+        btn.classList.add('found');
+        if (!appState.ex2b.foundIds.includes(id)) {
+          appState.ex2b.foundIds.push(id);
+        }
+        box.className = 'feedback-box visible success';
+        box.textContent = info.msg;
+      } else {
+        btn.classList.add('wrong-flash');
+        setTimeout(() => { btn.classList.remove('wrong-flash'); }, 900);
+        box.className = 'feedback-box visible partial';
+        box.textContent = `Ese fragmento no corresponde a la herramienta seleccionada. Observa su marca gráfica (negrita, cursiva, mayúsculas, paréntesis o guion largo) y prueba con otra categoría.`;
+      }
+
+      const count = appState.ex2b.foundIds.length;
+      appState.ex2b.done = count === 6;
+      const status = document.getElementById('ex2b-status');
+      if (status) {
+        status.textContent = `${count} / 6 indicios`;
+        status.className = appState.ex2b.done ? 'status-badge done' : 'status-badge';
+      }
+      if (appState.ex2b.done) {
+        box.className = 'feedback-box visible success';
+        box.textContent = `${info.msg} ¡Completaste los 6 indicios exploratorios del texto!`;
+      }
+      updateGlobalProgress();
+      persistState();
+    }
+
+    function restoreCluesUI() {
+      selectClueTool(appState.ex2b.activeTool || 'tipografia');
+      appState.ex2b.foundIds.forEach((id) => {
+        const btn = document.querySelector(`.clue-target[data-id="${id}"]`);
+        if (btn) btn.classList.add('found');
+      });
+      const count = appState.ex2b.foundIds.length;
+      const status = document.getElementById('ex2b-status');
+      if (status) {
+        status.textContent = `${count} / 6 indicios`;
+        status.className = count === 6 ? 'status-badge done' : 'status-badge';
+      }
+    }
+
+    function selectAnalyticTool(tool) {
+      appState.ex3.activeTool = tool;
+      const buttons = document.querySelectorAll('#ex3-card .tool-chip');
+      buttons.forEach((b) => {
+        b.setAttribute('aria-pressed', b.getAttribute('data-tool') === tool ? 'true' : 'false');
+      });
+      persistState();
+    }
+
+    function assignSentenceRole(btn) {
+      if (!btn) return;
+      const sid = btn.getAttribute('data-sid');
+      const role = appState.ex3.activeTool;
+      appState.ex3.assigned[sid] = role;
+      updateSentenceTagUI(sid, role);
+      persistState();
+    }
+
+    function updateSentenceTagUI(sid, role) {
+      const btn = document.querySelector(`.sentence-btn[data-sid="${sid}"]`);
+      const tag = document.getElementById(`tag-${sid}`);
+      const labels = {
+        principal: `Idea principal`,
+        secundaria: `Idea secundaria`,
+        dato: `Dato / estadística`,
+        conclusion: `Conclusión`
+      };
+      if (btn) {
+        if (role) btn.setAttribute('data-assigned', role);
+        else btn.removeAttribute('data-assigned');
+      }
+      if (tag) {
+        tag.textContent = role ? labels[role] : `Sin etiquetar`;
+      }
+    }
+
+    function checkExercise3(silent) {
+      const sids = Object.keys(EX3_ANSWERS);
+      let score = 0;
+      let assignedCount = 0;
+      const notes = [];
+
+      sids.forEach((sid, idx) => {
+        const userRole = appState.ex3.assigned[sid] || '';
+        const target = EX3_ANSWERS[sid];
+        if (userRole) assignedCount++;
+        if (userRole === target.expected) {
+          score++;
+          notes.push(`Oración ${idx + 1}: Correcto (${target.label}). ${target.reason}`);
+        } else {
+          notes.push(`Oración ${idx + 1}: Debía ser «${target.label}». ${target.reason}`);
+        }
+      });
+
+      const box = document.getElementById('ex3-feedback');
+      const status = document.getElementById('ex3-status');
+      if (assignedCount === 0 && !silent) {
+        if (box) {
+          box.className = 'feedback-box visible partial';
+          box.textContent = `Haz clic en las cuatro oraciones del texto para asignarles una categoría antes de evaluar.`;
+        }
+        return;
+      }
+
+      appState.ex3.score = score;
+      appState.ex3.done = score === 4;
+      if (status) {
+        status.textContent = appState.ex3.done ? `Completado (4/4)` : `${score} / 4 aciertos`;
+        status.className = appState.ex3.done ? 'status-badge done' : 'status-badge';
+      }
+      if (box) {
+        box.className = `feedback-box visible ${score === 4 ? 'success' : 'partial'}`;
+        box.innerHTML = `<strong>Resultado: ${score} / 4.</strong><ul style="margin: var(--space-xs) 0 0 0; padding-left: 1.25rem;">${notes.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>`;
+      }
+      updateGlobalProgress();
+      if (!silent) persistState();
+    }
+
+    function resetExercise3() {
+      appState.ex3.assigned = {};
+      appState.ex3.done = false;
+      appState.ex3.score = 0;
+      Object.keys(EX3_ANSWERS).forEach((sid) => updateSentenceTagUI(sid, ''));
+      const box = document.getElementById('ex3-feedback');
+      if (box) { box.className = 'feedback-box'; box.textContent = ''; }
+      const status = document.getElementById('ex3-status');
+      if (status) { status.textContent = 'Pendiente'; status.className = 'status-badge'; }
+      updateGlobalProgress();
+      persistState();
+    }
+
+    function filterContextCards(filterKey) {
+      appState.contextFilter = filterKey;
+      const btns = document.querySelectorAll('#sec-contexto .context-filter-bar .tool-chip');
+      btns.forEach((b) => {
+        b.setAttribute('aria-pressed', b.getAttribute('data-ctx-filter') === filterKey ? 'true' : 'false');
+      });
+      const container = document.getElementById('context-cards-container');
+      if (!container) return;
+      const items = CONTEXT_DATA[filterKey] || [];
+      container.innerHTML = items.map((item) => `
+        <div class="context-item-card">
+          <h4>${escapeHtml(item.title)}</h4>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">${escapeHtml(item.desc)}</p>
+        </div>
+      `).join('');
+      persistState();
+    }
+
+    function renderExercise4() {
+      const container = document.getElementById('ex4-questions');
+      if (!container) return;
+      container.innerHTML = EX4_QUESTIONS.map((q) => {
+        const val = appState.ex4.answers[q.id] || '';
+        return `
+          <div class="classify-row">
+            <div>
+              <p>${escapeHtml(q.prompt)}</p>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ex4-sel-${q.id}">Categoría o indicador</label>
+              <select class="styled-select" id="ex4-sel-${q.id}" onchange="updateEx4Answer('${q.id}', this.value)">
+                ${q.options.map((opt) => `<option value="${opt.value}" ${val === opt.value ? 'selected' : ''}>${escapeHtml(opt.text)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="row-feedback" id="ex4-fb-${q.id}"></div>
+          </div>
+        `;
+      }).join('');
+
+      const synth = document.getElementById('ex4-synthesis');
+      if (synth) synth.value = appState.ex4.synthesis || '';
+      [0, 1, 2].forEach((i) => {
+        const chk = document.getElementById(`chk-${i + 1}`);
+        if (chk) chk.checked = Boolean(appState.ex4.checks[i]);
+      });
+    }
+
+    function updateEx4Answer(id, val) {
+      appState.ex4.answers[id] = val;
+      persistState();
+    }
+
+    function saveSynthesisNote(val) {
+      appState.ex4.synthesis = val;
+      persistState();
+    }
+
+    function toggleChecklist() {
+      appState.ex4.checks = [0, 1, 2].map((i) => {
+        const el = document.getElementById(`chk-${i + 1}`);
+        return el ? el.checked : false;
+      });
+      persistState();
+    }
+
+    function checkExercise4(silent) {
+      let score = 0;
+      let missing = 0;
+      EX4_QUESTIONS.forEach((q) => {
+        const val = appState.ex4.answers[q.id] || '';
+        const fb = document.getElementById(`ex4-fb-${q.id}`);
+        if (!val) missing++;
+        if (fb) {
+          fb.className = 'row-feedback visible';
+          if (val === q.answer) {
+            score++;
+            fb.classList.add('ok');
+            fb.textContent = `Correcto. ${q.explanation}`;
+          } else {
+            fb.classList.add('bad');
+            fb.textContent = val ? `Revisa este indicador. ${q.explanation}` : `Selecciona una opción para evaluar.`;
+          }
+        }
+      });
+
+      const box = document.getElementById('ex4-feedback');
+      const status = document.getElementById('ex4-status');
+      if (missing === EX4_QUESTIONS.length && !silent) {
+        if (box) {
+          box.className = 'feedback-box visible partial';
+          box.textContent = `Responde al menos una pregunta de análisis contextual para verificar.`;
+        }
+        return;
+      }
+
+      appState.ex4.score = score;
+      appState.ex4.done = score === EX4_QUESTIONS.length;
+      if (status) {
+        status.textContent = appState.ex4.done ? `Completado (4/4)` : `${score} / 4 aciertos`;
+        status.className = appState.ex4.done ? 'status-badge done' : 'status-badge';
+      }
+      if (box) {
+        box.className = `feedback-box visible ${score === 4 ? 'success' : 'partial'}`;
+        box.textContent = score === 4
+          ? `Análisis contextual sólido: conectaste el suceso natural con sus condiciones económicas, políticas, mediáticas y de participación ciudadana.`
+          : `Obtuviste ${score} de 4 aciertos. Revisa las pistas explicativas debajo de cada reactivo.`;
+      }
+      updateGlobalProgress();
+      if (!silent) persistState();
+    }
+
+    function resetExercise4() {
+      appState.ex4.answers = {};
+      appState.ex4.done = false;
+      appState.ex4.score = 0;
+      renderExercise4();
+      const box = document.getElementById('ex4-feedback');
+      if (box) { box.className = 'feedback-box'; box.textContent = ''; }
+      const status = document.getElementById('ex4-status');
+      if (status) { status.textContent = 'Pendiente'; status.className = 'status-badge'; }
+      updateGlobalProgress();
+      persistState();
+    }
+
+    function renderExercise5() {
+      const container = document.getElementById('ex5-questions');
+      if (!container) return;
+      container.innerHTML = EX5_QUESTIONS.map((q) => {
+        const val = appState.ex5.answers[q.id] || '';
+        return `
+          <div class="classify-row">
+            <div>
+              <p>${escapeHtml(q.prompt)}</p>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ex5-sel-${q.id}">Respuesta</label>
+              <select class="styled-select" id="ex5-sel-${q.id}" onchange="updateEx5Answer('${q.id}', this.value)">
+                ${q.options.map((opt) => `<option value="${opt.value}" ${val === opt.value ? 'selected' : ''}>${escapeHtml(opt.text)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="row-feedback" id="ex5-fb-${q.id}"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateEx5Answer(id, val) {
+      appState.ex5.answers[id] = val;
+      persistState();
+    }
+
+    function checkExercise5(silent) {
+      let score = 0;
+      let missing = 0;
+      EX5_QUESTIONS.forEach((q) => {
+        const val = appState.ex5.answers[q.id] || '';
+        const fb = document.getElementById(`ex5-fb-${q.id}`);
+        if (!val) missing++;
+        if (fb) {
+          fb.className = 'row-feedback visible';
+          if (val === q.answer) {
+            score++;
+            fb.classList.add('ok');
+            fb.textContent = `Correcto. ${q.explanation}`;
+          } else {
+            fb.classList.add('bad');
+            fb.textContent = val ? `Revisa el concepto. ${q.explanation}` : `Selecciona una opción para evaluar.`;
+          }
+        }
+      });
+
+      const box = document.getElementById('ex5-feedback');
+      const status = document.getElementById('ex5-status');
+      if (missing === EX5_QUESTIONS.length && !silent) {
+        if (box) {
+          box.className = 'feedback-box visible partial';
+          box.textContent = `Responde las preguntas del reto integrador antes de evaluar.`;
+        }
+        return;
+      }
+
+      appState.ex5.score = score;
+      appState.ex5.done = score === EX5_QUESTIONS.length;
+      if (status) {
+        status.textContent = appState.ex5.done ? `Completado (4/4)` : `${score} / 4 aciertos`;
+        status.className = appState.ex5.done ? 'status-badge done' : 'status-badge';
+      }
+      if (box) {
+        box.className = `feedback-box visible ${score === 4 ? 'success' : 'partial'}`;
+        box.textContent = score === 4
+          ? `Reto integrador superado con puntuación perfecta. Dominas el paso de la hipótesis exploratoria al análisis textual y sociohistórico.`
+          : `Obtuviste ${score} de 4 aciertos en el reto final. Puedes ajustar tus respuestas y volver a evaluar.`;
+      }
+      updateGlobalProgress();
+      if (!silent) persistState();
+    }
+
+    function resetExercise5() {
+      appState.ex5 = { answers: {}, done: false, score: 0 };
+      renderExercise5();
+      const box = document.getElementById('ex5-feedback');
+      if (box) { box.className = 'feedback-box'; box.textContent = ''; }
+      const status = document.getElementById('ex5-status');
+      if (status) { status.textContent = 'Pendiente'; status.className = 'status-badge'; }
+      updateGlobalProgress();
+      persistState();
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Haz clic otra vez para confirmar';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Reiniciar progreso';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reiniciar progreso';
+
+      appState = {
+        activeActionTab: 0,
+        ex1: { answers: {}, done: false, score: 0 },
+        ex2a: { selected: '', done: false, score: 0 },
+        ex2b: { activeTool: 'tipografia', foundIds: [], done: false },
+        ex3: { activeTool: 'principal', assigned: {}, done: false, score: 0 },
+        contextFilter: 'discurso',
+        ex4: { answers: {}, synthesis: '', checks: [false, false, false], done: false, score: 0 },
+        ex5: { answers: {}, done: false, score: 0 }
+      };
+
+      document.querySelectorAll('.clue-target').forEach((el) => el.classList.remove('found', 'wrong-flash'));
+      const box2b = document.getElementById('ex2b-feedback');
+      if (box2b) {
+        box2b.className = 'feedback-box visible';
+        box2b.textContent = `Selecciona un indicio arriba y haz clic en los fragmentos resaltados del texto para comprobar su función exploratoria.`;
+      }
+      const st2b = document.getElementById('ex2b-status');
+      if (st2b) { st2b.textContent = '0 / 6 indicios'; st2b.className = 'status-badge'; }
+
+      const box2a = document.getElementById('ex2a-feedback');
+      if (box2a) { box2a.className = 'feedback-box'; box2a.textContent = ''; }
+      const st2a = document.getElementById('ex2a-status');
+      if (st2a) { st2a.textContent = 'Pendiente'; st2a.className = 'status-badge'; }
+
+      selectActionTab(0);
+      renderExercise1();
+      renderExercise2A();
+      selectClueTool('tipografia');
+      selectAnalyticTool('principal');
+      resetExercise3();
+      filterContextCards('discurso');
+      renderExercise4();
+      renderExercise5();
+
+      ['ex1-feedback', 'ex4-feedback', 'ex5-feedback'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) { el.className = 'feedback-box'; el.textContent = ''; }
+      });
+      ['ex1-status', 'ex4-status', 'ex5-status'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = 'Pendiente'; el.className = 'status-badge'; }
+      });
+
+      updateGlobalProgress();
+      persistState();
+    }
+
+    function applyRestoredState() {
+      selectActionTab(appState.activeActionTab || 0);
+      renderExercise1();
+      if (Object.keys(appState.ex1.answers || {}).length > 0) checkExercise1(true);
+
+      renderExercise2A();
+      if (appState.ex2a.selected) checkExercise2A(true);
+
+      restoreCluesUI();
+
+      selectAnalyticTool(appState.ex3.activeTool || 'principal');
+      Object.keys(EX3_ANSWERS).forEach((sid) => {
+        updateSentenceTagUI(sid, (appState.ex3.assigned && appState.ex3.assigned[sid]) || '');
+      });
+      if (Object.keys(appState.ex3.assigned || {}).length > 0) checkExercise3(true);
+
+      filterContextCards(appState.contextFilter || 'discurso');
+
+      renderExercise4();
+      if (Object.keys(appState.ex4.answers || {}).length > 0) checkExercise4(true);
+
+      renderExercise5();
+      if (Object.keys(appState.ex5.answers || {}).length > 0) checkExercise5(true);
+
+      updateGlobalProgress();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          /* Fallback to default empty state */
+        }
+      }
+
+      applyRestoredState();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
